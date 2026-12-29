@@ -1,0 +1,2 @@
+# 未来如果迁移到独立短域名，可取消下面注释启用全站 301 永久重定向：
+# https://vibe.recodot.app/* https://你的新域名.app/:splat 301!

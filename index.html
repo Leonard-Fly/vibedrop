@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VibeDrop 灵感集市 (vibe.recodot.app) — Vibe Coding 应用与独立游戏发现及宣发平台</title>
+  <meta name="description" content="聚合小红书、V2EX、Reddit、X 与 Vibe Jam 的真实 Vibe Coding 应用与独立游戏。标明 AI 工具栈、真实开发故事与上架安全自检，支持创作者免费快速上架。" />
+  <link rel="canonical" href="https://vibe.recodot.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vibe.recodot.app/" />
+  <meta property="og:title" content="VibeDrop 灵感集市 — Vibe Coding 应用与独立游戏发现平台" />
+  <meta property="og:description" content="发现海内外真实的 AI / Vibe Coding 应用与独立游戏，支持按工具栈与社区筛选，免费自主上架宣发。" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VibeDrop 灵感集市 (vibe.recodot.app)" />
+  <meta name="twitter:description" content="聚合中英文生态真实 Vibe Coding 应用与独立游戏，标明 AI 工具栈与开发故事。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%23c026d3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 14l4.5 13.5L50 32l-13.5 4.5L32 50l-4.5-13.5L14 32l13.5-4.5z' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.08);
+      border-color: #c7d2fe;
+    }
+    .pill-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .pill-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 flex items-center justify-center text-white shadow-sm group-hover:shadow transition-shadow">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900">VibeDrop</span>
+              <span class="hidden sm:inline-block text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100">灵感集市</span>
+            </div>
+            <p class="hidden md:block text-[11px] text-slate-500 leading-none mt-0.5">Vibe Coding 应用与独立游戏发现平台</p>
+          </div>
+        </button>
+
+        <!-- Primary Nav Tabs -->
+        <nav class="hidden sm:flex items-center bg-slate-100/90 p-1 rounded-xl border border-slate-200/60" aria-label="主导航">
+          <button type="button" data-view="explore" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm">
+            发现广场
+          </button>
+          <button type="button" data-view="insights" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+            生态洞察
+          </button>
+          <button type="button" data-view="saved" class="nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+            <span>我的收藏</span>
+            <span id="savedCountBadge" class="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-slate-200 text-slate-700">0</span>
+          </button>
+        </nav>
+
+        <!-- Right CTA & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <button id="openSubmitBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-sm font-semibold shadow-sm transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>免费上架</span>
+          </button>
+          <button id="mobileMenuBtn" type="button" aria-label="切换导航菜单" class="sm:hidden p-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobileNav" class="hidden sm:hidden pb-3 pt-1 border-t border-slate-100">
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-view="explore" class="mobile-nav-tab px-3 py-2 rounded-lg text-xs font-semibold text-center bg-indigo-50 text-indigo-700">发现广场</button>
+          <button type="button" data-view="insights" class="mobile-nav-tab px-3 py-2 rounded-lg text-xs font-medium text-center text-slate-600 bg-slate-50">生态洞察</button>
+          <button type="button" data-view="saved" class="mobile-nav-tab px-3 py-2 rounded-lg text-xs font-medium text-center text-slate-600 bg-slate-50">
+            我的收藏 (<span id="mobileSavedCount">0</span>)
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- EXPLORE & SAVED VIEW -->
+    <section id="exploreSection">
+      <!-- Hero Banner -->
+      <div id="heroBanner" class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 mb-6 shadow-sm">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-indigo-200 mb-3">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>已收录 2025–2026 中文与海外真实 Vibe Coding 作品 · 拒绝空壳链接</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+              让每一个用 AI 敲出来的 App 和独立游戏，都被真正玩到
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+              聚合小红书、V2EX、Reddit、X 与 Vibe Jam 的真实上线作品。标明真实工具栈、开发耗时与防坑核验，告别小红书禁外链与海外发布漫长排队。
+            </p>
+          </div>
+          <!-- Live KPIs -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+            <div class="rounded-xl bg-white/10 border border-white/10 px-3.5 py-3 text-center backdrop-blur-sm">
+              <div id="statTotal" class="text-xl sm:text-2xl font-extrabold text-white">22</div>
+              <div class="text-[11px] text-indigo-200 mt-0.5">精选作品</div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/10 px-3.5 py-3 text-center backdrop-blur-sm">
+              <div id="statGames" class="text-xl sm:text-2xl font-extrabold text-amber-300">8</div>
+              <div class="text-[11px] text-indigo-200 mt-0.5">独立游戏</div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/10 px-3.5 py-3 text-center backdrop-blur-sm">
+              <div id="statApps" class="text-xl sm:text-2xl font-extrabold text-emerald-300">14</div>
+              <div class="text-[11px] text-indigo-200 mt-0.5">效率与应用</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved View Header (shown only in saved mode) -->
+      <div id="savedHeader" class="hidden mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white p-5 rounded-2xl border border-slate-200">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="bookmark" class="w-5 h-5 text-indigo-600"></i>
+            <span>我的收藏夹</span>
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">你标记想要深度体验或研究技术栈的 Vibe Coding 作品。</p>
+        </div>
+        <button id="backToExploreBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50 self-start sm:self-auto">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>返回发现广场</span>
+        </button>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div id="filterBar" class="bg-white rounded-2xl border border-slate-200/90 p-4 mb-6 shadow-xs space-y-3.5">
+        <!-- Row 1: Search + Primary Type + Region -->
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="searchInput" type="text" placeholder="搜索作品名、玩法、AI 工具栈（如 Cursor、Claude、Three.js）或作者..." class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 bg-slate-50/50 focus:bg-white transition-colors" />
+            <button id="clearSearchBtn" type="button" aria-label="清空搜索" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Type Segment -->
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/60">
+              <button type="button" data-type="all" class="type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all">全部</button>
+              <button type="button" data-type="Indie Game" class="type-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">独立游戏</button>
+              <button type="button" data-type="App" class="type-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">应用工具</button>
+            </div>
+            <!-- Region Segment -->
+            <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200/60">
+              <button type="button" data-region="all" class="region-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all">全球</button>
+              <button type="button" data-region="CN" class="region-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">中文生态</button>
+              <button type="button" data-region="Global" class="region-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all">海外精选</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Category Pills + Dropdowns -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <!-- Categories -->
+          <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto pill-scroll pb-0.5">
+            <button type="button" data-cat="all" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition-colors">全部分类</button>
+            <button type="button" data-cat="游戏" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">游戏</button>
+            <button type="button" data-cat="创意设计" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">创意设计</button>
+            <button type="button" data-cat="效率工具" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">效率工具</button>
+            <button type="button" data-cat="开发与安全" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">开发与安全</button>
+            <button type="button" data-cat="生活与出行" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">生活与出行</button>
+            <button type="button" data-cat="AI与学习" class="cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">AI与学习</button>
+          </div>
+
+          <!-- Dropdowns -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <select id="stackFilter" aria-label="按AI工具栈筛选" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="all">全部 AI 工具栈</option>
+              <option value="Cursor">Cursor</option>
+              <option value="Claude">Claude / Claude Code</option>
+              <option value="Codex">OpenAI Codex</option>
+              <option value="Three.js">Three.js</option>
+              <option value="Gemini">Gemini</option>
+              <option value="Windsurf">Windsurf / CodeBuddy</option>
+              <option value="Lovable">Lovable / Bolt / v0</option>
+            </select>
+
+            <select id="sourceFilter" aria-label="按来源平台筛选" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="all">全部来源社区</option>
+              <option value="小红书">小红书</option>
+              <option value="V2EX">V2EX</option>
+              <option value="Reddit">Reddit</option>
+              <option value="X / Twitter">X / Twitter</option>
+              <option value="Vibe Jam">Vibe Jam / 导航站</option>
+              <option value="GitHub">Show HN / GitHub</option>
+              <option value="自主上架">站长自研 / 自主上架</option>
+            </select>
+
+            <select id="sortSelect" aria-label="排序方式" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="featured">精选优先</option>
+              <option value="upvotes">热度最高</option>
+              <option value="newest">最新收录</option>
+            </select>
+
+            <button id="resetFiltersBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-medium text-indigo-600 hover:bg-indigo-50 transition-colors">
+              重置筛选
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Count Bar -->
+      <div class="flex items-center justify-between mb-4 px-1">
+        <p class="text-xs sm:text-sm text-slate-600">
+          当前展示 <span id="resultCount" class="font-bold text-slate-900">22</span> 款已核验作品
+        </p>
+        <span class="text-xs text-slate-400 hidden sm:inline">点击卡片查看完整开发故事与直达体验链接</span>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 id="emptyTitle" class="text-base font-bold text-slate-800">没有找到匹配的作品</h3>
+        <p id="emptyDesc" class="text-sm text-slate-500 mt-1">试试放宽筛选条件，或者直接免费上架你自己的 Vibe Coding 作品。</p>
+        <div class="mt-4 flex items-center justify-center gap-2.5">
+          <button id="emptyResetBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50">清除全部筛选</button>
+          <button id="emptySubmitBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">上架我的作品</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS VIEW -->
+    <section id="insightsSection" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="text-xl font-bold text-slate-900">Vibe Coding 作品生态洞察</h2>
+        <p class="text-sm text-slate-500 mt-1">基于平台当前已收录的真实项目数据实时统计，帮助你观察最活跃的工具栈与品类分布。</p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <div class="rounded-xl border border-slate-200/80 p-4 bg-slate-50/40">
+            <h3 class="text-sm font-bold text-slate-800 mb-3">已收录作品分类分布</h3>
+            <div class="relative h-72">
+              <canvas id="categoryChart"></canvas>
+            </div>
+          </div>
+          <div class="rounded-xl border border-slate-200/80 p-4 bg-slate-50/40">
+            <h3 class="text-sm font-bold text-slate-800 mb-3">真实项目高频 AI 编程工具栈</h3>
+            <div class="relative h-72">
+              <canvas id="stackChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security & Launch Playbook -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3">
+            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">上架前安全自查（核心护城河）</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            2026年8月对 30,998 款 Vibe Coding 应用的扫描显示，57% 的 Supabase 后端未正确开启 RLS，每 23 款就有 1 款在前端泄露密钥。上架前请务必用 ShipSafe 等只读扫描器检查前端打包产物。
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+            <i data-lucide="smartphone" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">苹果 / 安卓商店合规提醒</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            苹果 4.2.2 严拒“纯网页套壳导航站”，4.7 条款要求内嵌 HTML5 小游戏必须提供年龄分级与全量合规审查；国内上架安卓/iOS 需完成 App ICP 备案，纯链接发现站无需游戏版号。
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+            <i data-lucide="rocket" class="w-5 h-5"></i>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">高转化展示公式</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+            能直接点开的 Live URL + 真实数据截图 + 具象痛点一句话（如“拍菜单图直接出菜品图”）+ 真实工具栈与带数字的开发故事（如“4天完工/零代码基础”），点击率远高于空洞口号。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-800">VibeDrop 灵感集市</span>
+        <span>·</span>
+        <span>vibe.recodot.app · 面向 Vibe Coding 独立开发者的发现与宣发平台</span>
+      </div>
+      <div>已核验收录 29 款海内外真实项目（含站长自研 7 款）· 支持免费自主上架投稿</div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div id="detailContent" class="p-6 sm:p-7"></div>
+    </div>
+  </div>
+
+  <!-- Submit Project Modal -->
+  <div id="submitModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-xs p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">免费上架你的 Vibe Coding 作品</h3>
+          <p class="text-xs text-slate-500 mt-0.5">提交后立即出现在发现广场，支持中英文 App 与独立游戏</p>
+        </div>
+        <button id="closeSubmitBtn" type="button" aria-label="关闭弹窗" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="submitForm" class="p-6 space-y-4 max-h-[78vh] overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="fName" class="block text-xs font-semibold text-slate-700 mb-1">作品名称 *</label>
+            <input id="fName" required type="text" placeholder="例如：诗游中国 / PixelQuest" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="fCreator" class="block text-xs font-semibold text-slate-700 mb-1">作者 / 社媒账号 *</label>
+            <input id="fCreator" required type="text" placeholder="例如：@yourhandle / 小红书ID" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label for="fType" class="block text-xs font-semibold text-slate-700 mb-1">作品形态 *</label>
+            <select id="fType" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="App">应用工具 (App)</option>
+              <option value="Indie Game">独立游戏</option>
+            </select>
+          </div>
+          <div>
+            <label for="fRegion" class="block text-xs font-semibold text-slate-700 mb-1">生态区域 *</label>
+            <select id="fRegion" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="CN">中文生态</option>
+              <option value="Global">海外精选</option>
+            </select>
+          </div>
+          <div>
+            <label for="fCategory" class="block text-xs font-semibold text-slate-700 mb-1">分类 *</label>
+            <select id="fCategory" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="游戏">游戏</option>
+              <option value="效率工具">效率工具</option>
+              <option value="创意设计">创意设计</option>
+              <option value="开发与安全">开发与安全</option>
+              <option value="生活与出行">生活与出行</option>
+              <option value="AI与学习">AI与学习</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="fUrl" class="block text-xs font-semibold text-slate-700 mb-1">直达体验链接 (Live URL / 商店链接) *</label>
+          <input id="fUrl" required type="url" placeholder="https://your-app.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+        </div>
+
+        <div>
+          <label for="fPitch" class="block text-xs font-semibold text-slate-700 mb-1">一句话介绍（直击痛点或玩法）*</label>
+          <input id="fPitch" required type="text" maxlength="110" placeholder="例如：拍照识别外文菜单并直接生成每道菜的实拍图" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500" />
+        </div>
+
+        <div>
+          <span class="block text-xs font-semibold text-slate-700 mb-1.5">使用的 Vibe Coding 工具栈（可多选）</span>
+          <div id="stackCheckboxes" class="flex flex-wrap gap-2">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-slate-50"><input type="checkbox" value="Cursor" class="accent-indigo-600" />Cursor</label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-slate-50"><input type="checkbox" value="Claude Code" class="accent-indigo-600" />Claude Code</label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-slate-50"><input type="checkbox" value="Lovable" class="accent-indigo-600" />Lovable</label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-slate-50"><input type="checkbox" value="Bolt" class="accent-indigo-600" />Bolt</label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-slate-50"><input type="checkbox" value="v0" class="accent-indigo-600" />v0</label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-slate-50"><input type="checkbox" value="Codex" class="accent-indigo-600" />Codex</label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-slate-50"><input type="checkbox" value="Windsurf" class="accent-indigo-600" />Windsurf</label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-slate-50"><input type="checkbox" value="Gemini" class="accent-indigo-600" />Gemini</label>
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 text-xs cursor-pointer hover:bg-slate-50"><input type="checkbox" value="Three.js" class="accent-indigo-600" />Three.js</label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="fSource" class="block text-xs font-semibold text-slate-700 mb-1">首发社区来源</label>
+            <select id="fSource" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
+              <option value="自主上架">VibeDrop 自主上架</option>
+              <option value="小红书">小红书</option>
+              <option value="V2EX">V2EX</option>
+              <option value="Reddit">Reddit</option>
+              <option value="X / Twitter">X / Twitter</option>
+              <option value="GitHub">GitHub</option>
+            </select>
+          </div>
+          <div>
+            <label for="fStory" class="block text-xs font-semibold text-slate-700 mb-1">开发故事 / 亮点数据</label>
+            <input id="fStory" type="text" placeholder="例如：周末2天用 Cursor 完工，已上线免费试玩" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30" />
+          </div>
+        </div>
+
+        <!-- Hygiene Self-Check -->
+        <div class="rounded-xl bg-emerald-50/70 border border-emerald-200/80 p-3.5 space-y-2">
+          <div class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+            <span>Vibe 上架健康自检（降低空壳与安全风险）</span>
+          </div>
+          <label class="flex items-start gap-2 text-xs text-emerald-900 cursor-pointer">
+            <input id="chkLive" type="checkbox" required class="mt-0.5 accent-emerald-600" />
+            <span>链接可直接访问体验，不是纯等待列表或失效 Demo</span>
+          </label>
+          <label class="flex items-start gap-2 text-xs text-emerald-900 cursor-pointer">
+            <input id="chkSafe" type="checkbox" required class="mt-0.5 accent-emerald-600" />
+            <span>已确认前端代码未硬编码敏感 API Key，数据库已配置权限策略</span>
+          </label>
+        </div>
+
+        <div id="submitError" class="hidden text-xs font-medium text-rose-600 bg-rose-50 px-3 py-2 rounded-lg"></div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="cancelSubmitBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-medium text-slate-700 hover:bg-slate-50">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">立即上架发布</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastText">操作成功</span>
+  </div>
+
+  <script>
+    // Verified real Vibe-Coded Apps & Indie Games (Dec 2026)
+    const SEED_PROJECTS = [
+      {
+        id: 'user-gushimap',
+        name: '诗游中国 (GuShiMap)',
+        type: 'App',
+        region: 'CN',
+        category: 'AI与学习',
+        pitch: '融合中国古诗词与地理文化的独立 iOS 应用，内置 1,140 张诗词插画，支持社区诗词发布与云端自动审核。',
+        stack: ['Vibe Coding', 'Swift', 'Firebase', 'XcodeGen'],
+        creator: 'Leonard-Fly（站长自研）',
+        source: '自主上架',
+        url: 'https://apps.apple.com/app/id6773267325',
+        story: '已正式上架苹果 App Store（ID: 6773267325），打包 1,140 张原创诗词插画，迭代至 V1.3.0 并上线社区发帖与 Firebase 生产级自动审核。',
+        badge: '站长自研 · App Store 已上线',
+        featured: true,
+        upvotes: 368,
+        addedAt: '2026-12-28'
+      },
+      {
+        id: 'user-robobench',
+        name: 'RoboBench',
+        type: 'App',
+        region: 'CN',
+        category: 'AI与学习',
+        pitch: '具身智能与机器人全维度基准平台，聚合 111 款机器人与核心硬件、52 个 VLA/世界模型、30 个开源数据集与 55 个落地案例。',
+        stack: ['Vibe Coding', 'Vite', 'React', 'TypeScript'],
+        creator: 'Leonard-Fly（站长自研）',
+        source: '自主上架',
+        url: 'https://leonard-fly.github.io/robobench/',
+        story: '采用黑曜石深色视觉体系，支持 7 国语言国际化与每日行业快讯/每周数据库自动更新，已部署上线于 GitHub Pages。',
+        badge: '站长自研 · Web 已上线',
+        featured: true,
+        upvotes: 356,
+        addedAt: '2026-12-28'
+      },
+      {
+        id: 'user-stay-away',
+        name: 'Stay Away（职场生存模拟）',
+        type: 'Indie Game',
+        region: 'CN',
+        category: '游戏',
+        pitch: '跨 Web、iOS、iPadOS 与 macOS 的职场生存模拟独立游戏，支持多人联机扮演、职场策略社与 JRPG 风格角色配音过场。',
+        stack: ['Vibe Coding', 'SwiftUI', 'Web'],
+        creator: 'Leonard-Fly（站长自研）',
+        source: '自主上架',
+        url: 'https://github.com/Leonard-Fly',
+        story: '原生苹果端重构为磨砂玻璃 SwiftUI 美学，内置张奋斗、林小雨、赵格局等多角色配音随机事件与热更新/版本管理体系。',
+        badge: '站长自研 · 多端联机',
+        featured: true,
+        upvotes: 334,
+        addedAt: '2026-12-27'
+      },
+      {
+        id: 'user-origin-china',
+        name: '溯源中国 (Origin China)',
+        type: 'Indie Game',
+        region: 'CN',
+        category: '游戏',
+        pitch: '以自然长者说书口吻演绎华夏神话与抉择剧情的跨幕互动叙事游戏，内置百科图鉴与多国语言本地化。',
+        stack: ['Claude Code', 'Swift', 'macOS / iOS'],
+        creator: 'Leonard-Fly（站长自研）',
+        source: '自主上架',
+        url: 'https://github.com/Leonard-Fly',
+        story: '由 Claude Code 搭建初始骨架并扩展至 macOS、iOS 与 iPadOS，已完成韩、越、法、西、葡、阿、德、意等 8 种语言本地化适配。',
+        badge: '站长自研 · Claude Code',
+        featured: true,
+        upvotes: 312,
+        addedAt: '2026-12-27'
+      },
+      {
+        id: 'user-3d-pet',
+        name: '3D 萌宠陪伴模拟',
+        type: 'Indie Game',
+        region: 'CN',
+        category: '游戏',
+        pitch: '支持银渐层/金渐层真实毛发渲染与玄关迎送互动的跨平台 3D 宠物养成游戏，支持拍照/视频定制专属宠物。',
+        stack: ['Vibe Coding', 'Three.js', 'Tripo API'],
+        creator: 'Leonard-Fly（站长自研）',
+        source: '自主上架',
+        url: 'https://github.com/Leonard-Fly',
+        story: '包含原生 App 与静态 Web 试玩版，结合 Tripo API 与 Three.js 骨骼预览优化毛发质感，支持扫描后微调毛色、眼型与发腮。',
+        badge: '站长自研 · 3D 养成',
+        featured: true,
+        upvotes: 289,
+        addedAt: '2026-12-28'
+      },
+      {
+        id: 'user-ink-zelda',
+        name: '水墨风动作冒险游戏',
+        type: 'Indie Game',
+        region: 'CN',
+        category: '游戏',
+        pitch: '融合水墨留白雾效、暖色灯笼光照与卷轴化 UI（朱砂任务印章、宣纸图鉴）的国风塞尔达式动作冒险独立游戏。',
+        stack: ['Vibe Coding', '水墨视觉与特效'],
+        creator: 'Leonard-Fly（站长自研）',
+        source: '自主上架',
+        url: 'https://github.com/Leonard-Fly',
+        story: '专注消除拼积木感与生硬贴片，重点打磨昼夜黄昏调色、战斗打击 VFX 反馈与水墨卷轴小地图/图鉴微交互。',
+        badge: '站长自研 · 国风水墨',
+        featured: false,
+        upvotes: 245,
+        addedAt: '2026-12-22'
+      },
+      {
+        id: 'user-multi-llm-pr',
+        name: '多大模型推荐追踪与优化工具',
+        type: 'App',
+        region: 'CN',
+        category: '效率工具',
+        pitch: '面向品牌与产品宣发的多大模型推荐追踪 Web 工具，监测 ChatGPT、Claude、Gemini、豆包、Kimi 与 DeepSeek 的推荐表现。',
+        stack: ['Vibe Coding', 'Python', 'Render'],
+        creator: 'Leonard-Fly（站长自研）',
+        source: '自主上架',
+        url: 'https://github.com/Leonard-Fly',
+        story: '采用现代专业化非模板 UI 设计，覆盖海内外 6 大主流大模型推荐评测与优化，正准备部署上线至 Render 云端。',
+        badge: '站长自研 · 多模型追踪',
+        featured: false,
+        upvotes: 231,
+        addedAt: '2026-12-27'
+      },
+      {
+        id: 'capybara-food',
+        name: 'A Game About Capybaras Delivering Food',
+        type: 'Indie Game',
+        region: 'Global',
+        category: '游戏',
+        pitch: '治愈系开放世界 3D 外卖游戏：扮演卡皮巴拉骑滑板车，将水果、奶茶与餐盒叠成高塔稳稳送到顾客手中。',
+        stack: ['Claude Code', 'Three.js', 'Tripo3D', 'Suno', 'ElevenLabs'],
+        creator: 'Leo (@leocooout)',
+        source: 'Vibe Jam',
+        url: 'https://vibegamelist.com/games/a-game-about-capybaras-delivering-food',
+        story: 'Cursor Vibe Jam 2026 冠军（945款参赛作品中夺得 $25,000 大奖）；单人耗时约 2 周完成，榜单记录 1.4 万次游玩、中位游玩时长 4 分钟。',
+        badge: 'Vibe Jam 2026 冠军',
+        featured: true,
+        upvotes: 342,
+        addedAt: '2026-12-20'
+      },
+      {
+        id: 'xiaomao-light',
+        name: '小猫补光灯 Pro',
+        type: 'App',
+        region: 'CN',
+        category: '创意设计',
+        pitch: '利用手机屏幕色卡与亮度进行自拍氛围补光，Pro 版新增轻量美颜引擎、Live 实况与录像补光。',
+        stack: ['Cursor'],
+        creator: '陈云飞（花叔）',
+        source: '小红书',
+        url: 'https://apps.apple.com/cn/app/%E5%B0%8F%E7%8C%AB%E8%A1%A5%E5%85%89%E7%81%AFpro-%E5%AE%98%E6%96%B9%E6%AD%A3%E7%89%88-%E8%87%AA%E6%8B%8D%E8%A1%A5%E5%85%89%E7%9B%B8%E6%9C%BA%E6%B0%9B%E5%9B%B4%E7%81%AF/id6737987084',
+        story: '靠小红书“听劝”持续迭代的中文 Vibe Coding 现象级代表；曾登顶 App Store 中国区付费榜第 1、被 CCTV-1《焦点访谈》报道，Pro 版 ¥1.00，960 评分 4.7 星。',
+        badge: '中国区付费榜 #1',
+        featured: true,
+        upvotes: 318,
+        addedAt: '2026-12-18'
+      },
+      {
+        id: 'fly-pieter',
+        name: 'Fly Pieter',
+        type: 'Indie Game',
+        region: 'Global',
+        category: '游戏',
+        pitch: '浏览器即开即玩的多人联机 3D 飞行模拟器，在海滨小镇上空与其他玩家同屏飞行并偶遇赞助商飞艇。',
+        stack: ['Cursor', 'Claude', 'Three.js'],
+        creator: 'Pieter Levels (@levelsio)',
+        source: 'X / Twitter',
+        url: 'https://fly.pieter.com',
+        story: '约 3 小时用 AI 写出首版与多人服务器代码；通过游戏内飞艇赞助广告 17 天做到 $1M ARR，直接引爆 2025–2026 Vibe Coding 网页游戏热潮。',
+        badge: '17天 $1M ARR',
+        featured: true,
+        upvotes: 296,
+        addedAt: '2026-12-15'
+      },
+      {
+        id: 'price-translator',
+        name: '价格翻译官 (Price Translator)',
+        type: 'App',
+        region: 'CN',
+        category: '生活与出行',
+        pitch: '专为中国游客设计的泰铢-人民币桌面小组件，用“约等于一杯瑞幸/可乐”直观感知海外物价。',
+        stack: ['腾讯 CodeBuddy', 'Windsurf'],
+        creator: 'nwgale',
+        source: '小红书',
+        url: 'https://apps.apple.com/app/id6749685008',
+        story: '设计师出身产品经理带父母游清迈时，在酒店泳池边 30 分钟出原型、4 天完工；小红书发布 48 小时阅读破 20 万、获 2 万赞并登上少数派首页。',
+        badge: '小红书 20万+ 阅读',
+        featured: true,
+        upvotes: 264,
+        addedAt: '2026-12-16'
+      },
+      {
+        id: 'wenware',
+        name: 'WenWare',
+        type: 'Indie Game',
+        region: 'Global',
+        category: '游戏',
+        pitch: '时空穿越版 GeoGuessr：在沉浸式 360 度历史场景中寻找线索，同时猜出所在地点与历史年份。',
+        stack: ['Codex', 'Three.js'],
+        creator: '@underpaid_mom',
+        source: 'Vibe Jam',
+        url: 'https://wen-ware.com',
+        story: 'Cursor Vibe Jam 2026 第 3 名（$5,000）兼最受欢迎奖（Most Played），累计游玩次数突破 100 万次。',
+        badge: '100万+ 游玩',
+        featured: true,
+        upvotes: 251,
+        addedAt: '2026-12-19'
+      },
+      {
+        id: 'wordjoy',
+        name: '字得其乐 WordJoy',
+        type: 'Indie Game',
+        region: 'CN',
+        category: '游戏',
+        pitch: '在 3×3 棋盘上组合 300+ 汉字部件与五行技能构筑牌组的单机肉鸽汉字策略游戏。',
+        stack: ['AI 代码辅助 (纯 Vibe 开发)'],
+        creator: 'chunq (v2exgo)',
+        source: 'V2EX',
+        url: 'https://store.steampowered.com/app/4218330/WordJoy/',
+        story: '2026 年 3 月上线 Steam（定价 $4.99），包含 3,500 个汉字、100+ 技能及 5 种语言界面，10 月发布大更新并透明披露 AI 辅助开发细节。',
+        badge: 'Steam 已上架',
+        featured: true,
+        upvotes: 229,
+        addedAt: '2026-12-17'
+      },
+      {
+        id: 'shipsafe',
+        name: 'ShipSafe',
+        type: 'App',
+        region: 'Global',
+        category: '开发与安全',
+        pitch: '面向 Vibe Coding 应用的免费只读安全扫描器，一键排查前端暴露的 Supabase 端点、缺失 RLS 与泄露密钥。',
+        stack: ['Lovable', 'Bolt', 'v0', 'Cursor'],
+        creator: 'r/SideProject 开发者',
+        source: 'Reddit',
+        url: 'https://ship-safe.co/for/lovable',
+        story: '直击 AI 生成应用频频泄露数据库与 API 密钥的行业痛点，输入已部署 URL 即可扫描前端打包产物并生成修复建议。',
+        badge: '安全刚需',
+        featured: true,
+        upvotes: 215,
+        addedAt: '2026-12-21'
+      },
+      {
+        id: 'davit',
+        name: 'Davit',
+        type: 'App',
+        region: 'Global',
+        category: '开发与安全',
+        pitch: '无需安装 Docker Desktop 的原生 macOS 桌面端界面，轻量管理 Apple Containers 本地容器。',
+        stack: ['Claude', 'Swift'],
+        creator: 'xinit',
+        source: 'GitHub',
+        url: 'https://davit.app',
+        story: 'Show HN 获得 389 赞与 101 条讨论；3 天 28 次提交产出 5,015 行 Swift 代码，已签名公证，安装包仅 17 MB，空闲内存约 25 MB。',
+        badge: 'Show HN 389赞',
+        featured: true,
+        upvotes: 204,
+        addedAt: '2026-12-14'
+      },
+      {
+        id: 'focusflight',
+        name: 'FocusFlight - Focus Timer',
+        type: 'App',
+        region: 'CN',
+        category: '效率工具',
+        pitch: '将“模拟航班航线地图”与番茄专注打卡结合的沉浸式防拖延效率 App，深受留学生与备考党喜爱。',
+        stack: ['AI 辅助开发'],
+        creator: 'Una（00后）及合伙人',
+        source: '小红书',
+        url: 'https://apps.apple.com/ar/app/focusflight-focus-timer/id6648771147?l=en-GB',
+        story: '2025 年 1 月直接上线付费版验证需求；3 天完成首月 $1,000 目标，3 个月营收超六位数、用户突破 3 万，靠小红书“留子回家模拟器”自然破圈。',
+        badge: '3个月六位数营收',
+        featured: false,
+        upvotes: 198,
+        addedAt: '2026-12-12'
+      },
+      {
+        id: 'great-taxi',
+        name: 'The Great Taxi Assignment',
+        type: 'Indie Game',
+        region: 'Global',
+        category: '游戏',
+        pitch: '复古 GTA 风格 3D 城市出租车模拟游戏，在倒计时压力下穿梭街区接送乘客赚取高分。',
+        stack: ['Cursor', 'Claude Sonnet 3.7', 'Three.js'],
+        creator: 'Tomáš Bencko (@TomasBencko)',
+        source: 'Vibe Jam',
+        url: 'https://great-taxi-assignment.netlify.app',
+        story: '首届 2025 Vibe Coding Game Jam 冠军（1,000+ 参赛作品中赢得 $10,000），耗时 60 小时完成，游戏致谢页注明 99% 代码由 AI 生成。',
+        badge: '2025 Jam 冠军',
+        featured: false,
+        upvotes: 192,
+        addedAt: '2026-12-10'
+      },
+      {
+        id: 'emoease',
+        name: 'EmoEase（心灵笔记·正念时光）',
+        type: 'App',
+        region: 'CN',
+        category: '生活与出行',
+        pitch: '面向年轻用户的 AI 情绪记录、心理疏导与正念疗愈 iOS 应用。',
+        stack: ['Cursor'],
+        creator: '冼星朗（08年高中生）',
+        source: '小红书',
+        url: 'https://finance.sina.com.cn/roll/2025-04-18/doc-inetptpf2787614.shtml',
+        story: '零编程基础高中生借 Cursor 18 小时做出初版并上架 App Store，曾冲上工具付费榜第 5；作者随后入围苹果 Swift Student Challenge 全球前 50。',
+        badge: '18小时上线',
+        featured: false,
+        upvotes: 185,
+        addedAt: '2026-12-11'
+      },
+      {
+        id: 'tiny-skies',
+        name: 'Tiny Skies',
+        type: 'Indie Game',
+        region: 'Global',
+        category: '游戏',
+        pitch: '轻松治愈的多人 3D 探索冒险游戏：驾驶双翼飞机、魔毯或小船，在末日来临前漫游迷你世界。',
+        stack: ['Cursor', 'Three.js', 'Tripo3D', 'Suno', 'ElevenLabs'],
+        creator: 'Danny Limanseta (@DannyLimanseta)',
+        source: 'Vibe Jam',
+        url: 'https://tinyskies.vercel.app',
+        story: '耗时约 4 周打磨，斩获 Cursor Vibe Jam 2026“最佳打磨奖”（Most Polished），展示了 AI 编程与 AI 3D/音频资产协同的高完成度。',
+        badge: '最佳打磨奖',
+        featured: false,
+        upvotes: 179,
+        addedAt: '2026-12-18'
+      },
+      {
+        id: 'wordcut',
+        name: 'WordCut 字剪',
+        type: 'App',
+        region: 'CN',
+        category: '创意设计',
+        pitch: '像改 Word 文档一样剪辑口播与播客视频：在逐字稿里删掉说错的句子，画面和原声自动同步剪掉。',
+        stack: ['Codex'],
+        creator: 'zzgtylor',
+        source: 'GitHub',
+        url: 'https://github.com/zzgtylor/WordCut',
+        story: 'MIT 开源项目，收录于 2026 年 12 月 chinese-indie-vibe-coding 清单并向 GitHubDaily 自荐，大幅降低口播创作者剪辑门槛。',
+        badge: 'MIT 开源',
+        featured: false,
+        upvotes: 173,
+        addedAt: '2026-12-22'
+      },
+      {
+        id: 'isometric-nyc',
+        name: 'Isometric NYC',
+        type: 'App',
+        region: 'Global',
+        category: '创意设计',
+        pitch: '可自由缩放与平移的超大尺寸纽约市等距像素风鸟瞰交互地图，精细呈现自由女神像等地标。',
+        stack: ['AI Coding Agents', 'Nano Banana', 'Google Maps Tile API'],
+        creator: 'Andy Coenen',
+        source: 'Vibe Jam',
+        url: 'https://cannoneyed.com/projects/isometric-nyc',
+        story: '全程由 AI 编程 Agent 生成代码（零手写代码），结合真实地图瓦片几何数据与 AI 像素图生成，在海外技术媒体引发刷屏。',
+        badge: '像素地图奇观',
+        featured: false,
+        upvotes: 168,
+        addedAt: '2026-12-09'
+      },
+      {
+        id: 'null-range',
+        name: 'Null Range',
+        type: 'Indie Game',
+        region: 'Global',
+        category: '游戏',
+        pitch: '浏览器端多人第一人称太空战机空战游戏，支持声呐探测、氮气加速与激光缠斗。',
+        stack: ['Cursor', 'Three.js'],
+        creator: 'Taylor (@taylor_sntx)',
+        source: 'Vibe Jam',
+        url: 'https://nullrange.com',
+        story: '凭借极简科幻视觉与流畅太空机动手感，赢得 Cursor Vibe Jam 2026“最佳美术指导奖”（Best Art Direction）。',
+        badge: '最佳美术奖',
+        featured: false,
+        upvotes: 161,
+        addedAt: '2026-12-17'
+      },
+      {
+        id: 'beav-xhs',
+        name: 'Beav（小红书 AI 运营工作台）',
+        type: 'App',
+        region: 'CN',
+        category: '效率工具',
+        pitch: '面向小红书创作者的本地桌面工作台，沉淀笔记/评论/视频素材库并用 AI 辅助写文案与做封面。',
+        stack: ['Claude Code', 'Codex'],
+        creator: 'Jamailar',
+        source: 'GitHub',
+        url: 'https://github.com/Jamailar/Beav',
+        story: '收录于 2026 年 11 月 chinese-indie-vibe-coding 开源清单，支持接入 Claude Code、Codex 等外部 Agent 做社媒采集与选题复盘。',
+        badge: '开源工作台',
+        featured: false,
+        upvotes: 154,
+        addedAt: '2026-12-20'
+      },
+      {
+        id: 'geneguessr',
+        name: 'GeneGuessr',
+        type: 'Indie Game',
+        region: 'Global',
+        category: 'AI与学习',
+        pitch: '结合 GeoGuessr 与 Wordle 的每日生物学猜基因网页游戏，根据蛋白质特征线索猜出人类基因名。',
+        stack: ['Claude'],
+        creator: 'u/brinedew（生物学家）',
+        source: 'Reddit',
+        url: 'https://geneguessr.brinedew.bio/',
+        story: '由原本只会用 Python 画图做基础数据分析的生物学家耗时 2 个月用 Claude 独立打造，成为非科班垂直领域 Vibe Coding 典范。',
+        badge: '跨界学者打造',
+        featured: false,
+        upvotes: 149,
+        addedAt: '2026-12-13'
+      },
+      {
+        id: 'tikz-editor',
+        name: 'TikZ Editor',
+        type: 'App',
+        region: 'Global',
+        category: '创意设计',
+        pitch: '开源浏览器端 LaTeX TikZ 所见即所得编辑器，鼠标可视化拖拽图形的同时无损保留原有代码格式。',
+        stack: ['Codex'],
+        creator: 'Dominik Peters',
+        source: 'GitHub',
+        url: 'https://tikz.dev',
+        story: '几乎完全由 Codex 编写并在 Show HN 引发学术界好评，彻底解决写论文时手调 LaTeX 坐标的痛苦。',
+        badge: '科研效率神器',
+        featured: false,
+        upvotes: 144,
+        addedAt: '2026-12-15'
+      },
+      {
+        id: 'ops-coffee-collage',
+        name: '免费在线拼图工具',
+        type: 'App',
+        region: 'CN',
+        category: '创意设计',
+        pitch: '免登录、不加水印、高清直出的浏览器端免费拼图与长截图拼接小工具。',
+        stack: ['Gemini'],
+        creator: '37Y37 (ops-coffee.cn)',
+        source: 'V2EX',
+        url: 'https://img.ops-coffee.cn',
+        story: '全对话式由 Gemini 2.5 Pro 零手写代码生成，部署于 GitHub Pages + Cloudflare CDN，自荐入选阮一峰《科技爱好者周刊》第 356 期。',
+        badge: '阮一峰周刊入选',
+        featured: false,
+        upvotes: 138,
+        addedAt: '2026-12-08'
+      },
+      {
+        id: 'infinite-monitor',
+        name: 'Infinite Monitor',
+        type: 'App',
+        region: 'Global',
+        category: '效率工具',
+        pitch: '本地优先、100% 开源的 Agentic OSINT/情报监控画布，可无限创建小组件并为每个组件独立指定 AI 模型。',
+        stack: ['AI Coding Agents'],
+        creator: 'u/Many_Yogurtcloset_15 (homanp)',
+        source: 'Reddit',
+        url: 'https://github.com/homanp/infinite-monitor',
+        story: '作者利用一个周末纯 Vibe Coding 完成并开源，在 r/SideProject 引发本地多模型监控画布讨论热潮。',
+        badge: '周末开源完成',
+        featured: false,
+        upvotes: 132,
+        addedAt: '2026-12-11'
+      },
+      {
+        id: 'news-radar',
+        name: '新闻雷达',
+        type: 'App',
+        region: 'CN',
+        category: 'AI与学习',
+        pitch: 'A 股财经新闻事件分析工具，自动抓取过滤噪音并通过 RAG + AI 关联行业个股与后验表现。',
+        stack: ['DeepSeek Flash', 'RAG', 'Vibe Coding'],
+        creator: 'matrace',
+        source: 'V2EX',
+        url: 'https://stocks.matraceai.com/',
+        story: '2026 年 5 月上线，4 个月获 384 注册用户与 29 位会员；作者在 V2EX 坦诚复盘了算力与流量成本结构，给独立开发者极高参考价值。',
+        badge: '真实商业复盘',
+        featured: false,
+        upvotes: 121,
+        addedAt: '2026-12-19'
+      },
+      {
+        id: 'tank-godot',
+        name: 'Tank 网页坦克大战',
+        type: 'Indie Game',
+        region: 'CN',
+        category: '游戏',
+        pitch: '基于 Godot 引擎纯 Vibe Coding 生成的网页端轻量坦克射击对战小游戏。',
+        stack: ['Claude', 'Godot'],
+        creator: 'v2exgo',
+        source: 'V2EX',
+        url: 'https://tank.fqdeng.com',
+        story: '2026 年 4 月发布，作者在 V2EX 实测“一行代码没写”，验证了 Godot 纯文本场景配置对 Claude 的友好度及空间朝向调试经验。',
+        badge: 'Godot 纯 Vibe',
+        featured: false,
+        upvotes: 114,
+        addedAt: '2026-12-16'
+      }
+    ];
+
+    const STORAGE_KEY = 'vibedrop_state_v1';
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          upvotedIds: Array.from(state.upvotedIds),
+          bookmarkedIds: Array.from(state.bookmarkedIds),
+          customProjects: state.customProjects
+        }));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    const saved = loadSavedState();
+
+    const state = {
+      view: 'explore', // 'explore' | 'insights' | 'saved'
+      search: '',
+      type: 'all',
+      region: 'all',
+      category: 'all',
+      stack: 'all',
+      source: 'all',
+      sort: 'featured',
+      upvotedIds: new Set(saved && Array.isArray(saved.upvotedIds) ? saved.upvotedIds : []),
+      bookmarkedIds: new Set(saved && Array.isArray(saved.bookmarkedIds) ? saved.bookmarkedIds : []),
+      customProjects: saved && Array.isArray(saved.customProjects) ? saved.customProjects : []
+    };
+
+    let categoryChartInstance = null;
+    let stackChartInstance = null;
+    let toastTimer = null;
+
+    function getAllProjects() {
+      return [...state.customProjects, ...SEED_PROJECTS];
+    }
+
+    function getDisplayUpvotes(project) {
+      return project.upvotes + (state.upvotedIds.has(project.id) ? 1 : 0);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getCategoryVisual(category, type) {
+      if (type === 'Indie Game' || category === '游戏') {
+        return { icon: 'gamepad-2', bg: 'from-amber-500 to-orange-500' };
+      }
+      switch (category) {
+        case '创意设计': return { icon: 'palette', bg: 'from-pink-500 to-rose-500' };
+        case '开发与安全': return { icon: 'shield-check', bg: 'from-emerald-500 to-teal-600' };
+        case '效率工具': return { icon: 'zap', bg: 'from-indigo-500 to-violet-600' };
+        case '生活与出行': return { icon: 'compass', bg: 'from-sky-500 to-blue-600' };
+        case 'AI与学习': return { icon: 'brain-circuit', bg: 'from-purple-500 to-fuchsia-600' };
+        default: return { icon: 'sparkles', bg: 'from-slate-700 to-slate-900' };
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function updateStats() {
+      const all = getAllProjects();
+      const games = all.filter(p => p.type === 'Indie Game').length;
+      const apps = all.filter(p => p.type === 'App').length;
+      document.getElementById('statTotal').textContent = all.length;
+      document.getElementById('statGames').textContent = games;
+      document.getElementById('statApps').textContent = apps;
+      const savedCount = state.bookmarkedIds.size;
+      document.getElementById('savedCountBadge').textContent = savedCount;
+      document.getElementById('mobileSavedCount').textContent = savedCount;
+    }
+
+    function getFilteredProjects() {
+      const q = state.search.trim().toLowerCase();
+      let list = getAllProjects().filter(p => {
+        if (state.view === 'saved' && !state.bookmarkedIds.has(p.id)) return false;
+        if (state.type !== 'all' && p.type !== state.type) return false;
+        if (state.region !== 'all' && p.region !== state.region) return false;
+        if (state.category !== 'all' && p.category !== state.category) return false;
+        if (state.stack !== 'all') {
+          const stackStr = p.stack.join(' ').toLowerCase();
+          if (state.stack === 'Windsurf') {
+            if (!stackStr.includes('windsurf') && !stackStr.includes('codebuddy')) return false;
+          } else if (state.stack === 'Lovable') {
+            if (!stackStr.includes('lovable') && !stackStr.includes('bolt') && !stackStr.includes('v0')) return false;
+          } else if (!stackStr.includes(state.stack.toLowerCase())) {
+            return false;
+          }
+        }
+        if (state.source !== 'all') {
+          if (!p.source.toLowerCase().includes(state.source.toLowerCase())) return false;
+        }
+        if (q) {
+          const hay = [p.name, p.pitch, p.creator, p.story, p.category, p.source, ...p.stack].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === 'upvotes') {
+          return getDisplayUpvotes(b) - getDisplayUpvotes(a);
+        }
+        if (state.sort === 'newest') {
+          return (b.addedAt || '').localeCompare(a.addedAt || '');
+        }
+        // featured first, then upvotes
+        if (Boolean(b.featured) !== Boolean(a.featured)) {
+          return b.featured ? 1 : -1;
+        }
+        return getDisplayUpvotes(b) - getDisplayUpvotes(a);
+      });
+      return list;
+    }
+
+    function hasActiveFilters() {
+      return Boolean(
+        state.search.trim() ||
+        state.type !== 'all' ||
+        state.region !== 'all' ||
+        state.category !== 'all' ||
+        state.stack !== 'all' ||
+        state.source !== 'all'
+      );
+    }
+
+    function renderCards() {
+      updateStats();
+      const filtered = getFilteredProjects();
+      const grid = document.getElementById('cardsGrid');
+      const empty = document.getElementById('emptyState');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+
+      document.getElementById('resultCount').textContent = filtered.length;
+      resetBtn.classList.toggle('hidden', !hasActiveFilters());
+      clearSearchBtn.classList.toggle('hidden', !state.search.trim());
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        if (state.view === 'saved' && state.bookmarkedIds.size === 0) {
+          document.getElementById('emptyTitle').textContent = '收藏夹还是空的';
+          document.getElementById('emptyDesc').textContent = '在发现广场点击作品卡片上的书签图标，即可将感兴趣的 App 或独立游戏加入收藏。';
+        } else {
+          document.getElementById('emptyTitle').textContent = '没有找到匹配的作品';
+          document.getElementById('emptyDesc').textContent = '试试放宽筛选条件，或者直接免费上架你自己的 Vibe Coding 作品。';
+        }
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const vis = getCategoryVisual(p.category, p.type);
+        const upvoted = state.upvotedIds.has(p.id);
+        const bookmarked = state.bookmarkedIds.has(p.id);
+        const votes = getDisplayUpvotes(p);
+        const typeLabel = p.type === 'Indie Game' ? '独立游戏' : 'App';
+        const typeClass = p.type === 'Indie Game'
+          ? 'bg-amber-50 text-amber-700 border-amber-200/80'
+          : 'bg-indigo-50 text-indigo-700 border-indigo-200/80';
+        const regionLabel = p.region === 'CN' ? '中文' : '海外';
+
+        return `
+          <article class="card-hover bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between cursor-pointer" data-open-id="${escapeHtml(p.id)}">
+            <div>
+              <!-- Header -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-xl bg-gradient-to-br ${vis.bg} text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <i data-lucide="${vis.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-bold text-slate-900 text-[15px] leading-snug truncate" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</h3>
+                    <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                      <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ${typeClass}">${typeLabel}</span>
+                      <span class="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600">${regionLabel} · ${escapeHtml(p.source)}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Upvote Button -->
+                <button type="button" data-upvote-id="${escapeHtml(p.id)}" class="upvote-btn shrink-0 flex flex-col items-center justify-center min-w-[46px] px-2 py-1.5 rounded-xl border text-xs font-bold transition-all ${upvoted ? 'bg-indigo-600 border-indigo-600 text-white shadow-xs' : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-indigo-300 hover:text-indigo-700'}">
+                  <i data-lucide="chevron-up" class="w-3.5 h-3.5 -mb-0.5"></i>
+                  <span>${votes}</span>
+                </button>
+              </div>
+
+              <!-- Highlight Badge -->
+              ${p.badge ? `
+                <div class="mt-3 inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                  <i data-lucide="award" class="w-3 h-3"></i>
+                  <span>${escapeHtml(p.badge)}</span>
+                </div>
+              ` : ''}
+
+              <!-- Pitch -->
+              <p class="mt-2.5 text-sm text-slate-600 leading-relaxed line-clamp-2">${escapeHtml(p.pitch)}</p>
+
+              <!-- Stack Tags -->
+              <div class="mt-3.5 flex flex-wrap gap-1.5">
+                ${p.stack.slice(0, 4).map(t => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${escapeHtml(t)}</span>`).join('')}
+                ${p.stack.length > 4 ? `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500">+${p.stack.length - 4}</span>` : ''}
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 text-xs text-slate-500 min-w-0">
+                <i data-lucide="user" class="w-3.5 h-3.5 shrink-0 text-slate-400"></i>
+                <span class="truncate">${escapeHtml(p.creator)}</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-bookmark-id="${escapeHtml(p.id)}" aria-label="收藏作品" class="bookmark-btn p-1.5 rounded-lg border transition-colors ${bookmarked ? 'bg-amber-50 border-amber-200 text-amber-600' : 'border-slate-200 text-slate-400 hover:text-slate-700 hover:bg-slate-50'}">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${bookmarked ? 'fill-amber-500' : ''}"></i>
+                </button>
+                <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" data-external-link="true" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white text-xs font-semibold transition-colors">
+                  <span>体验</span>
+                  <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openDetailModal(id) {
+      const p = getAllProjects().find(item => item.id === id);
+      if (!p) return;
+      const vis = getCategoryVisual(p.category, p.type);
+      const upvoted = state.upvotedIds.has(p.id);
+      const bookmarked = state.bookmarkedIds.has(p.id);
+      const votes = getDisplayUpvotes(p);
+
+      const content = document.getElementById('detailContent');
+      content.innerHTML = `
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-13 h-13 p-3 rounded-2xl bg-gradient-to-br ${vis.bg} text-white flex items-center justify-center shrink-0 shadow-sm">
+              <i data-lucide="${vis.icon}" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-xl font-extrabold text-slate-900">${escapeHtml(p.name)}</h3>
+                ${p.badge ? `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(p.badge)}</span>` : ''}
+              </div>
+              <p class="text-xs text-slate-500 mt-1">
+                作者：<span class="font-semibold text-slate-700">${escapeHtml(p.creator)}</span> · 来源社区：<span class="font-semibold text-slate-700">${escapeHtml(p.source)}</span> · 分类：${escapeHtml(p.category)}
+              </p>
+            </div>
+          </div>
+          <button type="button" id="closeDetailBtn" aria-label="关闭详情" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 shrink-0">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <div class="mt-5 space-y-4">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">核心玩法 / 产品介绍</h4>
+            <p class="text-sm text-slate-800 leading-relaxed">${escapeHtml(p.pitch)}</p>
+          </div>
+
+          <div class="rounded-xl bg-indigo-50/60 border border-indigo-100 p-4">
+            <h4 class="text-xs font-bold text-indigo-900 flex items-center gap-1.5 mb-1.5">
+              <i data-lucide="flame" class="w-4 h-4 text-indigo-600"></i>
+              <span>真实开发故事与数据亮点</span>
+            </h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(p.story)}</p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Vibe Coding 工具栈</h4>
+            <div class="flex flex-wrap gap-2">
+              ${p.stack.map(t => `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 border border-slate-200/70">${escapeHtml(t)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+              <span>真实收录核验 · 公开可访问链接 · 收录日期 ${escapeHtml(p.addedAt || '2026-12')}</span>
+            </div>
+            <button type="button" id="copyLinkBtn" data-url="${escapeHtml(p.url)}" class="text-indigo-600 font-semibold hover:underline">复制项目链接</button>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button type="button" id="modalUpvoteBtn" data-id="${escapeHtml(p.id)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-sm font-semibold transition-all ${upvoted ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-300'}">
+              <i data-lucide="chevron-up" class="w-4 h-4"></i>
+              <span>${upvoted ? '已点赞' : '点赞支持'} (${votes})</span>
+            </button>
+            <button type="button" id="modalBookmarkBtn" data-id="${escapeHtml(p.id)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-sm font-medium transition-all ${bookmarked ? 'bg-amber-50 border-amber-200 text-amber-700' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'}">
+              <i data-lucide="bookmark" class="w-4 h-4 ${bookmarked ? 'fill-amber-500' : ''}"></i>
+              <span>${bookmarked ? '已收藏' : '收藏'}</span>
+            </button>
+          </div>
+          <a href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold shadow-sm transition-colors">
+            <span>前往体验 / 查看项目</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+      `;
+
+      document.getElementById('detailModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+
+      document.getElementById('closeDetailBtn').addEventListener('click', closeDetailModal);
+      document.getElementById('modalUpvoteBtn').addEventListener('click', () => {
+        toggleUpvote(p.id);
+        openDetailModal(p.id);
+      });
+      document.getElementById('modalBookmarkBtn').addEventListener('click', () => {
+        toggleBookmark(p.id);
+        openDetailModal(p.id);
+      });
+      document.getElementById('copyLinkBtn').addEventListener('click', (e) => {
+        copyText(e.currentTarget.getAttribute('data-url'));
+      });
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已复制项目链接')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已复制项目链接');
+      } catch (e) {
+        showToast('请手动复制链接');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function toggleUpvote(id) {
+      if (state.upvotedIds.has(id)) {
+        state.upvotedIds.delete(id);
+      } else {
+        state.upvotedIds.add(id);
+      }
+      persistState();
+      renderCards();
+    }
+
+    function toggleBookmark(id) {
+      if (state.bookmarkedIds.has(id)) {
+        state.bookmarkedIds.delete(id);
+        showToast('已移出收藏夹');
+      } else {
+        state.bookmarkedIds.add(id);
+        showToast('已加入我的收藏');
+      }
+      persistState();
+      renderCards();
+    }
+
+    function switchView(view) {
+      state.view = view;
+      document.getElementById('exploreSection').classList.toggle('hidden', view === 'insights');
+      document.getElementById('insightsSection').classList.toggle('hidden', view !== 'insights');
+      document.getElementById('heroBanner').classList.toggle('hidden', view === 'saved');
+      document.getElementById('savedHeader').classList.toggle('hidden', view !== 'saved');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.getAttribute('data-view') === view;
+        btn.className = active
+          ? 'nav-tab px-3.5 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm flex items-center gap-1.5'
+          : 'nav-tab px-3.5 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
+      });
+      document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
+        const active = btn.getAttribute('data-view') === view;
+        btn.className = active
+          ? 'mobile-nav-tab px-3 py-2 rounded-lg text-xs font-semibold text-center bg-indigo-50 text-indigo-700'
+          : 'mobile-nav-tab px-3 py-2 rounded-lg text-xs font-medium text-center text-slate-600 bg-slate-50';
+      });
+
+      document.getElementById('mobileNav').classList.add('hidden');
+
+      if (view === 'insights') {
+        renderInsightsCharts();
+      } else {
+        renderCards();
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderInsightsCharts() {
+      const all = getAllProjects();
+
+      // 1. Category counts
+      const catOrder = ['游戏', '创意设计', '效率工具', '开发与安全', '生活与出行', 'AI与学习'];
+      const catCounts = catOrder.map(cat => all.filter(p => p.category === cat).length);
+
+      const catCtx = document.getElementById('categoryChart').getContext('2d');
+      if (categoryChartInstance) categoryChartInstance.destroy();
+      categoryChartInstance = new Chart(catCtx, {
+        type: 'bar',
+        data: {
+          labels: catOrder,
+          datasets: [{
+            label: '已收录作品数',
+            data: catCounts,
+            backgroundColor: ['#f59e0b', '#ec4899', '#6366f1', '#10b981', '#0ea5e9', '#a855f7'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { stepSize: 2 } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+
+      // 2. Stack counts (normalized buckets)
+      const stackBuckets = [
+        { label: 'Cursor', match: s => s.includes('cursor') },
+        { label: 'Claude / Claude Code', match: s => s.includes('claude') },
+        { label: 'Three.js', match: s => s.includes('three.js') },
+        { label: 'Codex', match: s => s.includes('codex') },
+        { label: 'Tripo3D / Suno / 音频', match: s => s.includes('tripo') || s.includes('suno') },
+        { label: 'Gemini / DeepSeek', match: s => s.includes('gemini') || s.includes('deepseek') },
+        { label: 'Windsurf / CodeBuddy', match: s => s.includes('windsurf') || s.includes('codebuddy') }
+      ];
+      const stackCounts = stackBuckets.map(b =>
+        all.filter(p => b.match(p.stack.join(' ').toLowerCase())).length
+      );
+
+      const stackCtx = document.getElementById('stackChart').getContext('2d');
+      if (stackChartInstance) stackChartInstance.destroy();
+      stackChartInstance = new Chart(stackCtx, {
+        type: 'bar',
+        data: {
+          labels: stackBuckets.map(b => b.label),
+          datasets: [{
+            label: '使用项目数',
+            data: stackCounts,
+            backgroundColor: '#4f46e5',
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            x: { beginAtZero: true, ticks: { stepSize: 2 } },
+            y: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function resetAllFilters() {
+      state.search = '';
+      state.type = 'all';
+      state.region = 'all';
+      state.category = 'all';
+      state.stack = 'all';
+      state.source = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('stackFilter').value = 'all';
+      document.getElementById('sourceFilter').value = 'all';
+      syncFilterButtons();
+      renderCards();
+    }
+
+    function syncFilterButtons() {
+      document.querySelectorAll('.type-btn').forEach(btn => {
+        const active = btn.getAttribute('data-type') === state.type;
+        btn.className = active
+          ? 'type-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all'
+          : 'type-btn px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all';
+      });
+      document.querySelectorAll('.region-btn').forEach(btn => {
+        const active = btn.getAttribute('data-region') === state.region;
+        btn.className = active
+          ? 'region-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-xs transition-all'
+          : 'region-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition-all';
+      });
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        const active = btn.getAttribute('data-cat') === state.category;
+        btn.className = active
+          ? 'cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition-colors'
+          : 'cat-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors';
+      });
+    }
+
+    function openSubmitModal() {
+      document.getElementById('submitError').classList.add('hidden');
+      document.getElementById('submitModal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.add('hidden');
+    }
+
+    // Event Wiring
+    document.addEventListener('DOMContentLoaded', () => {
+      // Navigation
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchView('explore'));
+      document.getElementById('backToExploreBtn').addEventListener('click', () => switchView('explore'));
+      document.querySelectorAll('.nav-tab, .mobile-nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.getAttribute('data-view')));
+      });
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileNav').classList.toggle('hidden');
+      });
+
+      // Search & Filters
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderCards();
+      });
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        state.search = '';
+        document.getElementById('searchInput').value = '';
+        renderCards();
+      });
+      document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.type = btn.getAttribute('data-type');
+          syncFilterButtons();
+          renderCards();
+        });
+      });
+      document.querySelectorAll('.region-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.region = btn.getAttribute('data-region');
+          syncFilterButtons();
+          renderCards();
+        });
+      });
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.getAttribute('data-cat');
+          syncFilterButtons();
+          renderCards();
+        });
+      });
+      document.getElementById('stackFilter').addEventListener('change', (e) => {
+        state.stack = e.target.value;
+        renderCards();
+      });
+      document.getElementById('sourceFilter').addEventListener('change', (e) => {
+        state.source = e.target.value;
+        renderCards();
+      });
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderCards();
+      });
+      document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
+      document.getElementById('emptyResetBtn').addEventListener('click', () => {
+        if (state.view === 'saved') switchView('explore');
+        resetAllFilters();
+      });
+
+      // Card Delegated Clicks
+      document.getElementById('cardsGrid').addEventListener('click', (e) => {
+        const extLink = e.target.closest('[data-external-link="true"]');
+        if (extLink) {
+          e.stopPropagation();
+          return;
+        }
+        const upvoteBtn = e.target.closest('[data-upvote-id]');
+        if (upvoteBtn) {
+          e.stopPropagation();
+          toggleUpvote(upvoteBtn.getAttribute('data-upvote-id'));
+          return;
+        }
+        const bookmarkBtn = e.target.closest('[data-bookmark-id]');
+        if (bookmarkBtn) {
+          e.stopPropagation();
+          toggleBookmark(bookmarkBtn.getAttribute('data-bookmark-id'));
+          return;
+        }
+        const card = e.target.closest('[data-open-id]');
+        if (card) {
+          openDetailModal(card.getAttribute('data-open-id'));
+        }
+      });
+
+      // Modals
+      document.getElementById('openSubmitBtn').addEventListener('click', openSubmitModal);
+      document.getElementById('emptySubmitBtn').addEventListener('click', openSubmitModal);
+      document.getElementById('closeSubmitBtn').addEventListener('click', closeSubmitModal);
+      document.getElementById('cancelSubmitBtn').addEventListener('click', closeSubmitModal);
+
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeDetailModal();
+      });
+      document.getElementById('submitModal').addEventListener('click', (e) => {
+        if (e.target.id === 'submitModal') closeSubmitModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDetailModal();
+          closeSubmitModal();
+        }
+      });
+
+      // Submit Form Handler
+      document.getElementById('submitForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fName').value.trim();
+        const creator = document.getElementById('fCreator').value.trim();
+        const type = document.getElementById('fType').value;
+        const region = document.getElementById('fRegion').value;
+        const category = document.getElementById('fCategory').value;
+        const url = document.getElementById('fUrl').value.trim();
+        const pitch = document.getElementById('fPitch').value.trim();
+        const source = document.getElementById('fSource').value;
+        const story = document.getElementById('fStory').value.trim() || '由创作者通过 VibeDrop 快速上架通道提交，已通过上架健康自检。';
+        const checkedStacks = Array.from(document.querySelectorAll('#stackCheckboxes input:checked')).map(el => el.value);
+
+        const errEl = document.getElementById('submitError');
+        if (!name || !creator || !url || !pitch) {
+          errEl.textContent = '请填写所有带 * 的必填项。';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!/^https?:\/\//i.test(url)) {
+          errEl.textContent = '体验链接请以 https:// 或 http:// 开头。';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        const newProject = {
+          id: 'custom-' + Date.now(),
+          name,
+          type,
+          region,
+          category,
+          pitch,
+          stack: checkedStacks.length > 0 ? checkedStacks : ['Vibe Coding'],
+          creator,
+          source,
+          url,
+          story,
+          badge: '新上架作品',
+          featured: true,
+          upvotes: 1,
+          addedAt: new Date().toISOString().slice(0, 10)
+        };
+
+        state.customProjects.unshift(newProject);
+        state.upvotedIds.add(newProject.id);
+        persistState();
+
+        document.getElementById('submitForm').reset();
+        closeSubmitModal();
+        if (state.view !== 'explore') switchView('explore');
+        resetAllFilters();
+        state.sort = 'newest';
+        document.getElementById('sortSelect').value = 'newest';
+        renderCards();
+        showToast(`《${name}》已成功上架到发现广场！`);
+      });
+
+      // Initial render
+      renderCards();
+    });
+  </script>
+</body>
+</html>
