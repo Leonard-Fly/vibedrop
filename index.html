@@ -20,6 +20,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="./supabase-config.js"></script>
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
@@ -125,7 +127,7 @@
           <div class="max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-indigo-200 mb-3">
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span>已收录 2025–2026 中文与海外真实 Vibe Coding 作品 · 拒绝空壳链接</span>
+              <span>已收录 2025–2026 中文与海外真实 Vibe Coding 作品 · <strong id="syncStatusText" class="text-emerald-300 font-semibold">本地模式</strong></span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
               让每一个用 AI 敲出来的 App 和独立游戏，都被真正玩到
@@ -971,6 +973,89 @@
     ];
 
     const STORAGE_KEY = 'vibedrop_state_v1';
+    const VOTER_TOKEN_KEY = 'vibedrop_voter_token_v1';
+
+    function getOrCreateVoterToken() {
+      try {
+        let token = localStorage.getItem(VOTER_TOKEN_KEY);
+        if (token && token.length >= 16) return token;
+        token = (window.crypto && crypto.randomUUID)
+          ? crypto.randomUUID().replace(/-/g, '')
+          : ('vt_' + Math.random().toString(36).slice(2) + Date.now().toString(36));
+        localStorage.setItem(VOTER_TOKEN_KEY, token);
+        return token;
+      } catch (e) {
+        return 'vt_fallback_' + Date.now().toString(36);
+      }
+    }
+
+    const VOTER_TOKEN = getOrCreateVoterToken();
+
+    function createSupabaseClient() {
+      const cfg = window.VIBEDROP_SUPABASE_CONFIG || {};
+      if (!cfg.url || !cfg.anonKey || !window.supabase || !window.supabase.createClient) {
+        return null;
+      }
+      try {
+        return window.supabase.createClient(cfg.url.trim(), cfg.anonKey.trim());
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const supabaseClient = createSupabaseClient();
+    let cloudProjects = null; // null = fallback to SEED_PROJECTS
+
+    function setSyncStatus(label, isCloud) {
+      const el = document.getElementById('syncStatusText');
+      if (!el) return;
+      el.textContent = label;
+      el.className = isCloud ? 'text-emerald-300 font-semibold' : 'text-indigo-200 font-medium';
+    }
+
+    async function loadCloudProjects() {
+      if (!supabaseClient) {
+        setSyncStatus('本地演示模式（配置 Supabase 后启用云端同步）', false);
+        return;
+      }
+      setSyncStatus('云端同步中...', false);
+      try {
+        const { data, error } = await supabaseClient
+          .from('projects')
+          .select('id, name, type, region, category, pitch, stack, creator, source, url, story, badge, featured, upvotes, added_at')
+          .eq('status', 'approved')
+          .order('featured', { ascending: false })
+          .order('upvotes', { ascending: false });
+        if (error) throw error;
+        if (Array.isArray(data) && data.length > 0) {
+          cloudProjects = data.map(row => ({
+            id: row.id,
+            name: row.name,
+            type: row.type,
+            region: row.region,
+            category: row.category,
+            pitch: row.pitch,
+            stack: Array.isArray(row.stack) ? row.stack : [],
+            creator: row.creator,
+            source: row.source || '自主上架',
+            url: row.url,
+            story: row.story || '',
+            badge: row.badge || '',
+            featured: Boolean(row.featured),
+            upvotes: Number(row.upvotes) || 0,
+            addedAt: row.added_at || '2026-12-29',
+            fromCloud: true
+          }));
+          setSyncStatus('Supabase 云端实时同步已连接', true);
+          renderCards();
+        } else {
+          setSyncStatus('云端已连接（暂用内置种子数据，请运行 seed.sql）', false);
+        }
+      } catch (err) {
+        console.warn('Supabase load failed, falling back to local seed:', err);
+        setSyncStatus('云端连接失败，已自动降级到本地数据', false);
+      }
+    }
 
     function loadSavedState() {
       try {
@@ -1015,10 +1100,16 @@
     let toastTimer = null;
 
     function getAllProjects() {
-      return [...state.customProjects, ...SEED_PROJECTS];
+      const base = cloudProjects ? cloudProjects : SEED_PROJECTS;
+      const baseIds = new Set(base.map(p => p.id));
+      const localOnly = state.customProjects.filter(p => !baseIds.has(p.id));
+      return [...localOnly, ...base];
     }
 
     function getDisplayUpvotes(project) {
+      if (project.fromCloud) {
+        return Number(project.upvotes) || 0;
+      }
       return project.upvotes + (state.upvotedIds.has(project.id) ? 1 : 0);
     }
 
@@ -1349,14 +1440,50 @@
       document.body.removeChild(ta);
     }
 
-    function toggleUpvote(id) {
-      if (state.upvotedIds.has(id)) {
+    async function toggleUpvote(id) {
+      const project = getAllProjects().find(p => p.id === id);
+      const wasUpvoted = state.upvotedIds.has(id);
+
+      // Optimistic UI update
+      if (wasUpvoted) {
         state.upvotedIds.delete(id);
+        if (project && project.fromCloud) project.upvotes = Math.max(0, (Number(project.upvotes) || 0) - 1);
       } else {
         state.upvotedIds.add(id);
+        if (project && project.fromCloud) project.upvotes = (Number(project.upvotes) || 0) + 1;
       }
       persistState();
       renderCards();
+
+      if (supabaseClient && project && project.fromCloud) {
+        try {
+          const { data, error } = await supabaseClient.rpc('toggle_project_upvote', {
+            p_project_id: id,
+            p_voter_token: VOTER_TOKEN
+          });
+          if (error) throw error;
+          if (data && typeof data.upvotes === 'number') {
+            project.upvotes = data.upvotes;
+            if (data.upvoted) state.upvotedIds.add(id);
+            else state.upvotedIds.delete(id);
+            persistState();
+            renderCards();
+          }
+        } catch (err) {
+          console.warn('Cloud upvote failed:', err);
+          // Rollback optimistic update
+          if (wasUpvoted) {
+            state.upvotedIds.add(id);
+            project.upvotes = (Number(project.upvotes) || 0) + 1;
+          } else {
+            state.upvotedIds.delete(id);
+            project.upvotes = Math.max(0, (Number(project.upvotes) || 0) - 1);
+          }
+          persistState();
+          renderCards();
+          showToast('云端点赞同步失败，请稍后重试');
+        }
+      }
     }
 
     function toggleBookmark(id) {
@@ -1627,7 +1754,7 @@
       });
 
       // Submit Form Handler
-      document.getElementById('submitForm').addEventListener('submit', (e) => {
+      document.getElementById('submitForm').addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('fName').value.trim();
         const creator = document.getElementById('fCreator').value.trim();
@@ -1639,8 +1766,11 @@
         const source = document.getElementById('fSource').value;
         const story = document.getElementById('fStory').value.trim() || '由创作者通过 VibeDrop 快速上架通道提交，已通过上架健康自检。';
         const checkedStacks = Array.from(document.querySelectorAll('#stackCheckboxes input:checked')).map(el => el.value);
+        const chkLive = document.getElementById('chkLive').checked;
+        const chkSafe = document.getElementById('chkSafe').checked;
 
         const errEl = document.getElementById('submitError');
+        errEl.classList.add('hidden');
         if (!name || !creator || !url || !pitch) {
           errEl.textContent = '请填写所有带 * 的必填项。';
           errEl.classList.remove('hidden');
@@ -1652,28 +1782,81 @@
           return;
         }
 
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const origBtnText = submitBtn ? submitBtn.textContent : '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '正在提交...';
+        }
+
+        const projectId = 'sub-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+        const stackList = checkedStacks.length > 0 ? checkedStacks : ['Vibe Coding'];
+        const today = new Date().toISOString().slice(0, 10);
+
+        let cloudSubmitted = false;
+        if (supabaseClient) {
+          try {
+            const { error } = await supabaseClient.from('projects').insert({
+              id: projectId,
+              name,
+              type,
+              region,
+              category,
+              pitch,
+              stack: stackList,
+              creator,
+              source,
+              url,
+              story,
+              badge: '新上架作品',
+              featured: false,
+              upvotes: 1,
+              status: 'pending',
+              hygiene_live_checked: chkLive,
+              hygiene_safe_checked: chkSafe,
+              added_at: today
+            });
+            if (error) throw error;
+            cloudSubmitted = true;
+          } catch (err) {
+            console.warn('Cloud submit error:', err);
+            errEl.textContent = '云端提交失败：' + (err.message || '请检查网络或 Supabase RLS 配置');
+            errEl.classList.remove('hidden');
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = origBtnText;
+            }
+            return;
+          }
+        }
+
         const newProject = {
-          id: 'custom-' + Date.now(),
+          id: projectId,
           name,
           type,
           region,
           category,
           pitch,
-          stack: checkedStacks.length > 0 ? checkedStacks : ['Vibe Coding'],
+          stack: stackList,
           creator,
           source,
           url,
           story,
-          badge: '新上架作品',
-          featured: true,
+          badge: cloudSubmitted ? '待审核（仅本地预览）' : '新上架作品',
+          featured: false,
           upvotes: 1,
-          addedAt: new Date().toISOString().slice(0, 10)
+          addedAt: today,
+          fromCloud: false
         };
 
         state.customProjects.unshift(newProject);
         state.upvotedIds.add(newProject.id);
         persistState();
 
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText;
+        }
         document.getElementById('submitForm').reset();
         closeSubmitModal();
         if (state.view !== 'explore') switchView('explore');
@@ -1681,11 +1864,14 @@
         state.sort = 'newest';
         document.getElementById('sortSelect').value = 'newest';
         renderCards();
-        showToast(`《${name}》已成功上架到发现广场！`);
+        showToast(cloudSubmitted
+          ? `《${name}》已提交至云端审核队列，通过后将全站展示！`
+          : `《${name}》已在本地预览上架！`);
       });
 
-      // Initial render
+      // Initial render + async cloud sync
       renderCards();
+      loadCloudProjects();
     });
   </script>
 </body>
