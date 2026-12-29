@@ -23,7 +23,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="./supabase-config.js?v=2"></script>
   <script src="./i18n-content.js?v=1"></script>
-  <script src="./i18n.js?v=1"></script>
+  <script src="./i18n.js?v=2"></script>
   <style>
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
@@ -342,7 +342,7 @@
         <span>·</span>
         <span>vibe.recodot.app · 面向 Vibe Coding 独立开发者的发现与宣发平台</span>
       </div>
-      <div>已核验收录 29 款海内外真实项目（含站长自研 7 款）· 支持免费自主上架投稿</div>
+      <div id="footerStats"></div>
     </div>
   </footer>
 
@@ -1166,6 +1166,12 @@
       document.getElementById('statTotal').textContent = all.length;
       document.getElementById('statGames').textContent = games;
       document.getElementById('statApps').textContent = apps;
+      // 页脚只统计已收录作品，不含本机待审核的投稿
+      const listed = cloudProjects || SEED_PROJECTS;
+      document.getElementById('footerStats').textContent = t('已核验收录 {total} 款海内外真实项目（含站长自研 {own} 款）· 支持免费自主上架投稿', {
+        total: listed.length,
+        own: listed.filter(p => p.creator.includes('站长自研')).length
+      });
       const savedCount = state.bookmarkedIds.size;
       document.getElementById('savedCountBadge').textContent = savedCount;
       document.getElementById('mobileSavedCount').textContent = savedCount;
@@ -1895,8 +1901,8 @@
       document.getElementById('langSelect').addEventListener('change', (e) => {
         window.I18N.setLang(e.target.value);
         setSyncStatus(...syncStatus);
+        renderCards();
         if (state.view === 'insights') renderInsightsCharts();
-        else renderCards();
         if (openDetailId) openDetailModal(openDetailId);
       });
 
