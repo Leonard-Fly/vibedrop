@@ -83,39 +83,44 @@ window.VIBEDROP_CONTENT_EN = {
   "耗时约 4 周打磨，斩获 Cursor Vibe Jam 2026“最佳打磨奖”（Most Polished），展示了 AI 编程与 AI 3D/音频资产协同的高完成度。": "Polished over about 4 weeks and winner of Most Polished at Cursor Vibe Jam 2026. Shows how far AI coding and AI-made 3D and audio assets can go together.",
   "最佳打磨奖": "Most Polished",
   // user-3d-pet
-  "3D 萌宠陪伴模拟": "3D Pet Companion (3D 萌宠陪伴模拟)",
-  "支持银渐层/金渐层真实毛发渲染与玄关迎送互动的跨平台 3D 宠物养成游戏，支持拍照/视频定制专属宠物。": "A cross-platform 3D pet game with realistic silver- and golden-shaded fur and pets that greet you at the door. Create your own pet from a photo or video.",
-  "包含原生 App 与静态 Web 试玩版，结合 Tripo API 与 Three.js 骨骼预览优化毛发质感，支持扫描后微调毛色、眼型与发腮。": "Includes native apps and a static web demo. Uses the Tripo API and Three.js skeleton previews to improve fur, with coat color, eye shape and cheek adjustments after scanning.",
-  "站长自研 · 3D 养成": "By our founder · 3D pet care",
+  "3D Pet（虚拟猫狗互动）": "3D Pet (Virtual Cat & Dog)",
+  "在浏览器与 iOS 上领养一只会回应你的 3D 虚拟猫狗：真实毛发渲染、抚摸照料玩耍，支持拍照/视频定制专属宠物。": "Adopt a responsive 3D virtual cat or dog on web and iOS, with realistic fur, petting, care, play and custom pets created from photos or videos.",
+  "已同步上线网页版与苹果 App Store（ID: 6846058262），结合 Three.js 骨骼预览与照片识别，支持微调毛色、眼型与发腮。": "Live on the web and the App Store (ID: 6846058262). Combines Three.js skeleton previews with photo recognition so you can fine-tune coat color, eye shape and cheeks.",
+  "站长自研 · Web + App Store": "By our founder · Web + App Store",
   // user-gushimap
   "诗游中国 (GuShiMap)": "GuShiMap (诗游中国)",
   "融合中国古诗词与地理文化的独立 iOS 应用，内置 1,140 张诗词插画，支持社区诗词发布与云端自动审核。": "An indie iOS app that brings together classical Chinese poetry and geography, with 1,140 poem illustrations, community posts and automatic cloud moderation.",
   "已正式上架苹果 App Store（ID: 6773267325），打包 1,140 张原创诗词插画，迭代至 V1.3.0 并上线社区发帖与 Firebase 生产级自动审核。": "Live on the App Store (ID: 6773267325) with 1,140 original illustrations. Now at V1.3.0, with community posting and production-grade automatic moderation on Firebase.",
   "站长自研 · App Store 已上线": "By our founder · On the App Store",
   // user-ink-zelda
-  "水墨风动作冒险游戏": "Ink-Wash Action Adventure (水墨风动作冒险游戏)",
-  "融合水墨留白雾效、暖色灯笼光照与卷轴化 UI（朱砂任务印章、宣纸图鉴）的国风塞尔达式动作冒险独立游戏。": "A Zelda-like indie action adventure in Chinese ink-wash style, with misty negative space, warm lantern light and a scroll-inspired UI of cinnabar quest seals and rice-paper codex pages.",
-  "专注消除拼积木感与生硬贴片，重点打磨昼夜黄昏调色、战斗打击 VFX 反馈与水墨卷轴小地图/图鉴微交互。": "Focused on avoiding a pieced-together look, with careful work on dusk lighting, combat effects and the ink-scroll minimap and codex.",
-  "站长自研 · 国风水墨": "By our founder · Ink-wash style",
-  // user-multi-llm-pr
-  "多大模型推荐追踪与优化工具": "Multi-LLM Recommendation Tracker (多大模型推荐追踪与优化工具)",
-  "面向品牌与产品宣发的多大模型推荐追踪 Web 工具，监测 ChatGPT、Claude、Gemini、豆包、Kimi 与 DeepSeek 的推荐表现。": "A web tool for brands and product marketing that tracks how ChatGPT, Claude, Gemini, Doubao, Kimi and DeepSeek recommend you.",
-  "采用现代专业化非模板 UI 设计，覆盖海内外 6 大主流大模型推荐评测与优化，正准备部署上线至 Render 云端。": "A modern, professional, non-template interface covering recommendation testing and optimization across 6 major models. Preparing to deploy on Render.",
-  "站长自研 · 多模型追踪": "By our founder · Multi-model tracking",
+  "山海经·山海行记": "Shanhai Journey (山海经·山海行记)",
+  "《山海经》启发的异兽伙伴与山海探索国风水墨 3D 开放世界游戏，支持网页即玩、App Store 与 macOS / Windows 桌面端。": "A Chinese ink-wash 3D open-world game inspired by the Classic of Mountains and Seas, with mythical companions and exploration across web, App Store, macOS and Windows.",
+  "融合水墨留白雾效、暖色灯笼光照与卷轴化 UI（朱砂任务印章、宣纸图鉴）。已上线网页版、App Store（ID: 6835015471）及 macOS / Windows 桌面端。": "Blends misty negative space, warm lantern lighting and scroll-inspired UI (cinnabar quest seals and rice-paper codex). Live on the web, App Store (ID: 6835015471), macOS and Windows.",
+  "站长自研 · 全平台已上线": "By our founder · Multi-platform",
+  // user-multi-llm-pr (Recodot)
+  "AI 推荐监测与产品可见度分析平台，追踪 ChatGPT、Claude、Gemini、豆包、Kimi 与 DeepSeek 对品牌与产品的推荐表现。": "An AI recommendation monitoring and product visibility platform tracking how ChatGPT, Claude, Gemini, Doubao, Kimi and DeepSeek recommend brands and products.",
+  "已正式上线 recodot.app，覆盖海内外主流大模型推荐评测与可见度优化，帮助独立开发者与品牌洞察 AI 搜索曝光。": "Live at recodot.app, covering major global and Chinese LLMs to help indie developers and brands monitor and improve AI search visibility.",
+  "站长自研 · 已上线": "By our founder · Live",
   // user-origin-china
   "溯源中国 (Origin China)": "Origin China (溯源中国)",
-  "以自然长者说书口吻演绎华夏神话与抉择剧情的跨幕互动叙事游戏，内置百科图鉴与多国语言本地化。": "An interactive story game across multiple acts, telling Chinese myths and their choices in the voice of an elder storyteller, with a built-in encyclopedia and several languages.",
-  "由 Claude Code 搭建初始骨架并扩展至 macOS、iOS 与 iPadOS，已完成韩、越、法、西、葡、阿、德、意等 8 种语言本地化适配。": "Claude Code built the initial skeleton, later expanded to macOS, iOS and iPadOS. Localized into 8 languages: Korean, Vietnamese, French, Spanish, Portuguese, Arabic, German and Italian.",
+  "上古部落经营与策略网页游戏，以自然长者说书口吻演绎华夏神话与抉择剧情，内置百科图鉴与多国语言本地化。": "An ancient tribe management and strategy web game that tells Chinese myths and choices in an elder storyteller's voice, with a built-in encyclopedia and multi-language support.",
+  "由 Claude Code 搭建初始骨架并上线 Cloudflare Pages 网页版，支持 macOS、iOS 与 iPadOS，已完成 8 种语言本地化适配。": "Initially scaffolded with Claude Code and live on Cloudflare Pages, with macOS, iOS and iPadOS builds and localization into 8 languages.",
   "站长自研 · Claude Code": "By our founder · Claude Code",
   // user-robobench
   "具身智能与机器人全维度基准平台，聚合 111 款机器人与核心硬件、52 个 VLA/世界模型、30 个开源数据集与 55 个落地案例。": "A benchmark platform for embodied AI and robotics, covering 111 robots and core hardware, 52 VLA and world models, 30 open datasets and 55 real-world deployments.",
   "采用黑曜石深色视觉体系，支持 7 国语言国际化与每日行业快讯/每周数据库自动更新，已部署上线于 GitHub Pages。": "Obsidian-dark design, 7 languages, daily industry news and weekly automatic database updates. Live on GitHub Pages.",
   "站长自研 · Web 已上线": "By our founder · Live on the web",
   // user-stay-away
-  "Stay Away（职场生存模拟）": "Stay Away (Office Survival Sim)",
-  "跨 Web、iOS、iPadOS 与 macOS 的职场生存模拟独立游戏，支持多人联机扮演、职场策略社与 JRPG 风格角色配音过场。": "An indie office survival sim for web, iOS, iPadOS and macOS, with multiplayer role-play, a workplace strategy club and JRPG-style voiced cutscenes.",
-  "原生苹果端重构为磨砂玻璃 SwiftUI 美学，内置张奋斗、林小雨、赵格局等多角色配音随机事件与热更新/版本管理体系。": "The native Apple versions were rebuilt with a frosted-glass SwiftUI look. Includes voiced random events with a cast of characters, plus hot updates and version management.",
-  "站长自研 · 多端联机": "By our founder · Cross-platform multiplayer",
+  "Stay Away（准时下班）": "Stay Away (Clock Out On Time)",
+  "今天也要准时下班！跨 Web、iOS、iPadOS 与 macOS 的职场生存模拟互动游戏，支持多人联机扮演与 JRPG 风格角色配音过场。": "Clock out on time today! A cross-platform office survival sim for web, iOS, iPadOS and macOS with multiplayer role-play and JRPG-style voiced cutscenes.",
+  "已上线网页互动版并支持苹果多端，内置张奋斗、林小雨、赵格局等多角色配音随机事件与职场策略社玩法。": "Live as an interactive web game alongside native Apple builds, featuring voiced random events with a cast of coworkers and a workplace strategy club.",
+  // user-xianqin-liyan
+  "先秦时代·立言": "Pre-Qin Era: Liyan (先秦时代·立言)",
+  "先秦历史策略网页游戏，在春秋战国乱世中著书立言、纵横游说与治国谋略，打开浏览器即可游玩。": "A Pre-Qin historical strategy web game set in the Spring and Autumn and Warring States periods—write treatises, debate rivals and shape statecraft right in the browser.",
+  "独立打造的先秦题材历史策略网页版作品，已部署于 Cloudflare Pages，支持浏览器免安装即开即玩。": "An indie Pre-Qin historical strategy web game deployed on Cloudflare Pages, playable instantly in any browser.",
+  // user-tabiji
+  "日本文化旅行 App 与指南社区，结合文化背景、路线灵感与旅行记录，提供 iOS 应用与网页社区。": "A Japanese cultural travel app and community guide combining cultural context, route inspiration and travel logs on iOS and the web.",
+  "已同步上线苹果 App Store（ID: 6843665832）与 Web 指南社区，专注日本深度文化旅行攻略与同好交流。": "Live on both the App Store (ID: 6843665832) and the web, focused on in-depth Japanese cultural travel guides and community sharing.",
   // wenware
   "时空穿越版 GeoGuessr：在沉浸式 360 度历史场景中寻找线索，同时猜出所在地点与历史年份。": "GeoGuessr with time travel: search immersive 360° historical scenes for clues, then guess both the place and the year.",
   "Cursor Vibe Jam 2026 第 3 名（$5,000）兼最受欢迎奖（Most Played），累计游玩次数突破 100 万次。": "Third place ($5,000) and Most Played at Cursor Vibe Jam 2026, with more than 1 million plays.",

@@ -52,7 +52,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
   <script src="./supabase-config.js?v=3"></script>
-  <script src="./i18n-content.js?v=1"></script>
+  <script src="./i18n-content.js?v=2"></script>
   <script src="./i18n.js?v=3"></script>
   <style>
     body {
@@ -563,20 +563,20 @@
       },
       {
         id: 'user-stay-away',
-        name: 'Stay Away（职场生存模拟）',
+        name: 'Stay Away（准时下班）',
         type: 'Indie Game',
         region: 'CN',
         category: '游戏',
-        pitch: '跨 Web、iOS、iPadOS 与 macOS 的职场生存模拟独立游戏，支持多人联机扮演、职场策略社与 JRPG 风格角色配音过场。',
+        pitch: '今天也要准时下班！跨 Web、iOS、iPadOS 与 macOS 的职场生存模拟互动游戏，支持多人联机扮演与 JRPG 风格角色配音过场。',
         stack: ['Vibe Coding', 'SwiftUI', 'Web'],
         creator: 'Leonard-Fly（站长自研）',
         source: '自主上架',
-        url: 'https://github.com/Leonard-Fly',
-        story: '原生苹果端重构为磨砂玻璃 SwiftUI 美学，内置张奋斗、林小雨、赵格局等多角色配音随机事件与热更新/版本管理体系。',
-        badge: '站长自研 · 多端联机',
+        url: 'https://stayaway-clockout.navyshark128.chatgpt.site/',
+        story: '已上线网页互动版并支持苹果多端，内置张奋斗、林小雨、赵格局等多角色配音随机事件与职场策略社玩法。',
+        badge: '站长自研 · Web 已上线',
         featured: true,
         upvotes: 0,
-        addedAt: '2026-12-27'
+        addedAt: '2026-12-30'
       },
       {
         id: 'user-origin-china',
@@ -584,67 +584,118 @@
         type: 'Indie Game',
         region: 'CN',
         category: '游戏',
-        pitch: '以自然长者说书口吻演绎华夏神话与抉择剧情的跨幕互动叙事游戏，内置百科图鉴与多国语言本地化。',
-        stack: ['Claude Code', 'Swift', 'macOS / iOS'],
+        pitch: '上古部落经营与策略网页游戏，以自然长者说书口吻演绎华夏神话与抉择剧情，内置百科图鉴与多国语言本地化。',
+        stack: ['Claude Code', 'Web', 'Swift'],
         creator: 'Leonard-Fly（站长自研）',
         source: '自主上架',
-        url: 'https://github.com/Leonard-Fly',
-        story: '由 Claude Code 搭建初始骨架并扩展至 macOS、iOS 与 iPadOS，已完成韩、越、法、西、葡、阿、德、意等 8 种语言本地化适配。',
-        badge: '站长自研 · Claude Code',
+        url: 'https://suyuanzhongguo.pages.dev/',
+        story: '由 Claude Code 搭建初始骨架并上线 Cloudflare Pages 网页版，支持 macOS、iOS 与 iPadOS，已完成 8 种语言本地化适配。',
+        badge: '站长自研 · Web 已上线',
         featured: true,
         upvotes: 0,
-        addedAt: '2026-12-27'
+        addedAt: '2026-12-30'
       },
       {
         id: 'user-3d-pet',
-        name: '3D 萌宠陪伴模拟',
-        type: 'Indie Game',
+        name: '3D Pet（虚拟猫狗互动）',
+        type: 'App',
         region: 'CN',
-        category: '游戏',
-        pitch: '支持银渐层/金渐层真实毛发渲染与玄关迎送互动的跨平台 3D 宠物养成游戏，支持拍照/视频定制专属宠物。',
-        stack: ['Vibe Coding', 'Three.js', 'Tripo API'],
+        category: '生活与出行',
+        pitch: '在浏览器与 iOS 上领养一只会回应你的 3D 虚拟猫狗：真实毛发渲染、抚摸照料玩耍，支持拍照/视频定制专属宠物。',
+        stack: ['Vibe Coding', 'Three.js', 'Swift', 'Tripo API'],
         creator: 'Leonard-Fly（站长自研）',
         source: '自主上架',
-        url: 'https://github.com/Leonard-Fly',
-        story: '包含原生 App 与静态 Web 试玩版，结合 Tripo API 与 Three.js 骨骼预览优化毛发质感，支持扫描后微调毛色、眼型与发腮。',
-        badge: '站长自研 · 3D 养成',
+        url: 'https://pet3d.navyshark128.chatgpt.site/',
+        story: '已同步上线网页版与苹果 App Store（ID: 6846058262），结合 Three.js 骨骼预览与照片识别，支持微调毛色、眼型与发腮。',
+        badge: '站长自研 · Web + App Store',
         featured: true,
         upvotes: 0,
-        addedAt: '2026-12-28'
+        addedAt: '2026-12-30'
       },
       {
         id: 'user-ink-zelda',
-        name: '水墨风动作冒险游戏',
+        name: '山海经·山海行记',
         type: 'Indie Game',
         region: 'CN',
         category: '游戏',
-        pitch: '融合水墨留白雾效、暖色灯笼光照与卷轴化 UI（朱砂任务印章、宣纸图鉴）的国风塞尔达式动作冒险独立游戏。',
-        stack: ['Vibe Coding', '水墨视觉与特效'],
+        pitch: '《山海经》启发的异兽伙伴与山海探索国风水墨 3D 开放世界游戏，支持网页即玩、App Store 与 macOS / Windows 桌面端。',
+        stack: ['Vibe Coding', 'Godot', 'WebGL 2', 'macOS / Windows'],
         creator: 'Leonard-Fly（站长自研）',
         source: '自主上架',
-        url: 'https://github.com/Leonard-Fly',
-        story: '专注消除拼积木感与生硬贴片，重点打磨昼夜黄昏调色、战斗打击 VFX 反馈与水墨卷轴小地图/图鉴微交互。',
-        badge: '站长自研 · 国风水墨',
-        featured: false,
+        url: 'https://leonard-fly.github.io/shj/',
+        story: '融合水墨留白雾效、暖色灯笼光照与卷轴化 UI（朱砂任务印章、宣纸图鉴）。已上线网页版、App Store（ID: 6835015471）及 macOS / Windows 桌面端。',
+        badge: '站长自研 · 全平台已上线',
+        featured: true,
         upvotes: 0,
-        addedAt: '2026-12-22'
+        addedAt: '2026-12-30'
       },
       {
         id: 'user-multi-llm-pr',
-        name: '多大模型推荐追踪与优化工具',
+        name: 'Recodot',
         type: 'App',
         region: 'CN',
         category: '效率工具',
-        pitch: '面向品牌与产品宣发的多大模型推荐追踪 Web 工具，监测 ChatGPT、Claude、Gemini、豆包、Kimi 与 DeepSeek 的推荐表现。',
-        stack: ['Vibe Coding', 'Python', 'Render'],
+        pitch: 'AI 推荐监测与产品可见度分析平台，追踪 ChatGPT、Claude、Gemini、豆包、Kimi 与 DeepSeek 对品牌与产品的推荐表现。',
+        stack: ['Vibe Coding', 'Python', 'Web'],
         creator: 'Leonard-Fly（站长自研）',
         source: '自主上架',
-        url: 'https://github.com/Leonard-Fly',
-        story: '采用现代专业化非模板 UI 设计，覆盖海内外 6 大主流大模型推荐评测与优化，正准备部署上线至 Render 云端。',
-        badge: '站长自研 · 多模型追踪',
-        featured: false,
+        url: 'https://recodot.app/',
+        story: '已正式上线 recodot.app，覆盖海内外主流大模型推荐评测与可见度优化，帮助独立开发者与品牌洞察 AI 搜索曝光。',
+        badge: '站长自研 · 已上线',
+        featured: true,
         upvotes: 0,
-        addedAt: '2026-12-27'
+        addedAt: '2026-12-30'
+      },
+      {
+        id: 'user-xianqin-liyan',
+        name: '先秦时代·立言',
+        type: 'Indie Game',
+        region: 'CN',
+        category: '游戏',
+        pitch: '先秦历史策略网页游戏，在春秋战国乱世中著书立言、纵横游说与治国谋略，打开浏览器即可游玩。',
+        stack: ['Vibe Coding', 'Web', 'Cloudflare Pages'],
+        creator: 'Leonard-Fly（站长自研）',
+        source: '自主上架',
+        url: 'https://xianqinshidai.pages.dev/',
+        story: '独立打造的先秦题材历史策略网页版作品，已部署于 Cloudflare Pages，支持浏览器免安装即开即玩。',
+        badge: '站长自研 · Web 已上线',
+        featured: true,
+        upvotes: 0,
+        addedAt: '2026-12-30'
+      },
+      {
+        id: 'sub-1798524769542-8mt5',
+        name: '洛水遗声',
+        type: 'Indie Game',
+        region: 'CN',
+        category: '游戏',
+        pitch: '取材曹植《洛神赋》的六卷互动小说，中文配音、绢本长卷画风与两种悲剧结局，打开浏览器即可游玩。',
+        stack: ['Vibe Coding', 'Web'],
+        creator: 'Leonard-Fly（站长自研）',
+        source: '自主上架',
+        url: 'https://luoshen.navyshark128.chatgpt.site/',
+        story: '据曹植《洛神赋》改编，六卷完整版已上线，重点场景配有中文配音，含「留声」「留字」两种结局。',
+        badge: '站长自研 · Web 已上线',
+        featured: true,
+        upvotes: 0,
+        addedAt: '2026-12-30'
+      },
+      {
+        id: 'user-tabiji',
+        name: 'Tabiji',
+        type: 'App',
+        region: 'CN',
+        category: '生活与出行',
+        pitch: '日本文化旅行 App 与指南社区，结合文化背景、路线灵感与旅行记录，提供 iOS 应用与网页社区。',
+        stack: ['Vibe Coding', 'Swift', 'Firebase', 'Web'],
+        creator: 'Leonard-Fly（站长自研）',
+        source: '自主上架',
+        url: 'https://tabiji-d63a5.web.app/travel/',
+        story: '已同步上线苹果 App Store（ID: 6843665832）与 Web 指南社区，专注日本深度文化旅行攻略与同好交流。',
+        badge: '站长自研 · Web + App Store',
+        featured: true,
+        upvotes: 0,
+        addedAt: '2026-12-30'
       },
       {
         id: 'capybara-food',
@@ -1185,6 +1236,26 @@
     let stackChartInstance = null;
     let toastTimer = null;
 
+    const PROJECT_DOWNLOADS = {
+      'user-ink-zelda': [
+        { label: 'App Store (iOS)', url: 'https://apps.apple.com/app/id6835015471' },
+        { label: 'macOS (.zip)', url: 'https://github.com/Leonard-Fly/shj/releases/download/v1.7/Shanhaijing-macOS.zip', size: '278 MB' },
+        { label: 'Windows (.exe)', url: 'https://github.com/Leonard-Fly/shj/releases/download/v1.7/Shanhaijing-Windows.exe', size: '330 MB' }
+      ],
+      'user-3d-pet': [
+        { label: 'App Store (iOS)', url: 'https://apps.apple.com/app/id6846058262' }
+      ],
+      'user-tabiji': [
+        { label: 'App Store (iOS)', url: 'https://apps.apple.com/app/id6843665832' }
+      ]
+    };
+
+    function getProjectDownloads(project) {
+      return (project && Array.isArray(project.downloads) && project.downloads.length > 0)
+        ? project.downloads
+        : (PROJECT_DOWNLOADS[project && project.id] || []);
+    }
+
     function getAllProjects() {
       const base = cloudProjects ? cloudProjects : SEED_PROJECTS;
       const baseIds = new Set(base.map(p => p.id));
@@ -1345,6 +1416,7 @@
           ? 'bg-amber-50 text-amber-700 border-amber-200/80'
           : 'bg-indigo-50 text-indigo-700 border-indigo-200/80';
         const regionLabel = p.region === 'CN' ? t('中文') : t('海外');
+        const downloads = getProjectDownloads(p);
 
         return `
           <article class="card-hover bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between cursor-pointer" data-open-id="${escapeHtml(p.id)}">
@@ -1387,6 +1459,12 @@
                 ${p.stack.slice(0, 4).map(s => `<span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${escapeHtml(tc(s))}</span>`).join('')}
                 ${p.stack.length > 4 ? `<span class="text-[11px] font-medium px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-500">+${p.stack.length - 4}</span>` : ''}
               </div>
+
+              ${downloads.length > 0 ? `
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  ${downloads.map(d => `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" data-external-link="true" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold transition-colors"><i data-lucide="download" class="w-3 h-3"></i><span>${escapeHtml(d.label)}</span></a>`).join('')}
+                </div>
+              ` : ''}
             </div>
 
             <!-- Footer -->
@@ -1422,6 +1500,7 @@
       const upvoted = state.upvotedIds.has(p.id);
       const bookmarked = state.bookmarkedIds.has(p.id);
       const votes = getDisplayUpvotes(p);
+      const downloads = getProjectDownloads(p);
 
       const content = document.getElementById('detailContent');
       content.innerHTML = `
@@ -1458,6 +1537,15 @@
             </h4>
             <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(tc(p.story))}</p>
           </div>
+
+          ${downloads.length > 0 ? `
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">${t('桌面端下载')}</h4>
+              <div class="flex flex-wrap gap-2">
+                ${downloads.map(d => `<a href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50/80 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition-colors"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>${escapeHtml(d.label)}</span>${d.size ? `<span class="text-[11px] opacity-75">(${escapeHtml(d.size)})</span>` : ''}</a>`).join('')}
+              </div>
+            </div>
+          ` : ''}
 
           <div>
             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">${t('Vibe Coding 工具栈')}</h4>
