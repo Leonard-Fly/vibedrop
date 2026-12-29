@@ -387,7 +387,7 @@ function writeOutputs(aliveItems, deadCount, skippedCount) {
     const story = `自动发现自 ${it.source}（原帖热度 ${it.popularity}，链接检测 HTTP ${it.health.httpStatus}，响应 ${it.health.responseMs}ms）。原帖：${it.sourceUrl}`;
     sqlLines.push(
 `insert into public.projects (id, name, type, region, category, pitch, stack, creator, source, url, story, badge, featured, upvotes, status, hygiene_live_checked, hygiene_safe_checked, added_at)
-values (${sqlEsc(id)}, ${sqlEsc(it.name)}, ${sqlEsc(it.type)}, ${sqlEsc(it.region)}, ${sqlEsc(it.category)}, ${sqlEsc(it.pitch)}, ${stackSql}, ${sqlEsc(it.creator)}, ${sqlEsc(it.source)}, ${sqlEsc(it.url)}, ${sqlEsc(story.slice(0, 580))}, '新发现候选', false, 1, 'pending', true, false, ${sqlEsc(it.discoveredAt)})
+values (${sqlEsc(id)}, ${sqlEsc(it.name)}, ${sqlEsc(it.type)}, ${sqlEsc(it.region)}, ${sqlEsc(it.category)}, ${sqlEsc(it.pitch)}, ${stackSql}, ${sqlEsc(it.creator)}, ${sqlEsc(it.source)}, ${sqlEsc(it.url)}, ${sqlEsc(story.slice(0, 580))}, '新发现候选', false, 0, 'pending', true, false, ${sqlEsc(it.discoveredAt)})
 on conflict (id) do nothing;`
     );
   }

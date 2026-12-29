@@ -18,7 +18,7 @@ create table if not exists public.projects (
   story text not null default '' check (char_length(story) <= 600),
   badge text default '新上架作品' check (badge is null or char_length(badge) <= 40),
   featured boolean not null default false,
-  upvotes integer not null default 1 check (upvotes >= 0),
+  upvotes integer not null default 0 check (upvotes >= 0),
   status text not null default 'pending' check (status in ('pending', 'approved', 'rejected')),
   hygiene_live_checked boolean not null default false,
   hygiene_safe_checked boolean not null default false,
@@ -55,7 +55,7 @@ create policy "Public can read approved projects"
 -- 策略 B：允许匿名访客自主投稿，但强制锁定：
 --   1) 必须进入 pending 待审核（防垃圾广告直接刷屏）
 --   2) featured 必须为 false（防伪造官方精选）
---   3) upvotes 必须为 1（防刷票）
+--   3) upvotes 必须从 0 开始（防刷票；暂时允许 1，兼容访客浏览器里缓存的旧页面）
 --   4) 必须勾选两项上架健康自检
 -- 注：如果你冷启动初期想“免审即发”，把下方 status = 'pending' 改为 status = 'approved' 即可
 create policy "Public can submit pending projects"
@@ -65,7 +65,7 @@ create policy "Public can submit pending projects"
   with check (
     status = 'pending'
     and featured = false
-    and upvotes = 1
+    and upvotes in (0, 1)
     and hygiene_live_checked = true
     and hygiene_safe_checked = true
     and url ~ '^https?://'
