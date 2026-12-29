@@ -29,6 +29,7 @@ python3 -m http.server 8000
 |---|---|
 | `index.html` | 页面和主要逻辑 |
 | `i18n.js` | 界面文案的 10 种语言 |
+| `theme.css` | 夜晚模式的颜色 |
 | `i18n-content.js` | 作品介绍的英文译文 |
 | `scripts/discover.mjs` | 自动发现候选作品（Node.js 18+） |
 | `supabase/` | 建表、权限规则和初始数据 |
@@ -80,6 +81,7 @@ To test submissions or synced votes, connect your own Supabase project:
 |---|---|
 | `index.html` | Page and main logic |
 | `i18n.js` | Interface text in 10 languages |
+| `theme.css` | Dark mode colors |
 | `i18n-content.js` | English translations of project descriptions |
 | `scripts/discover.mjs` | Finds candidate projects (Node.js 18+) |
 | `supabase/` | Schema, access policies and seed data |

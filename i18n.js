@@ -33,6 +33,13 @@
     "我的收藏 (": ["Saved (", "保存済み (", "저장함 (", "Guardados (", "Salvos (", "Favoris (", "Gemerkt (", "Salvati (", "Избранное ("],
     "免费上架": ["Submit", "無料で掲載", "무료 등록", "Publicar", "Publicar", "Publier", "Eintragen", "Pubblica", "Добавить"],
 
+    // 主题与访问量
+    "外观主题": ["Theme", "テーマ", "테마", "Tema", "Tema", "Thème", "Design", "Tema", "Тема"],
+    "跟随系统": ["System", "システムに合わせる", "시스템 설정", "Sistema", "Sistema", "Système", "System", "Sistema", "Как в системе"],
+    "白天模式": ["Light", "ライト", "라이트", "Claro", "Claro", "Clair", "Hell", "Chiaro", "Светлая"],
+    "夜晚模式": ["Dark", "ダーク", "다크", "Oscuro", "Escuro", "Sombre", "Dunkel", "Scuro", "Тёмная"],
+    "累计访问 {total} 次 · 今日 {today} 次": ["Visits: {total} total · {today} today", "累計訪問 {total} 回 · 今日 {today} 回", "누적 방문 {total}회 · 오늘 {today}회", "Visitas: {total} en total · {today} hoy", "Visitas: {total} no total · {today} hoje", "Visites : {total} au total · {today} aujourd’hui", "Besuche: {total} insgesamt · {today} heute", "Visite: {total} in totale · {today} oggi", "Посещений: {total} всего · {today} сегодня"],
+
     // 首屏
     "已收录 2025–2026 中文与海外真实 Vibe Coding 作品 ·": ["Real vibe-coded projects from China and worldwide, 2025–2026 ·", "2025–2026年、中国語圏と海外の本物のバイブコーディング作品を収録 ·", "2025–2026년 중국어권과 해외의 실제 바이브 코딩 작품 수록 ·", "Proyectos reales de vibe coding de China y del mundo, 2025–2026 ·", "Projetos reais de vibe coding da China e do mundo, 2025–2026 ·", "De vrais projets en vibe coding de Chine et du monde, 2025–2026 ·", "Echte Vibe-Coding-Projekte aus China und aller Welt, 2025–2026 ·", "Veri progetti in vibe coding dalla Cina e dal mondo, 2025–2026 ·", "Реальные вайб-кодинг-проекты из Китая и со всего мира, 2025–2026 ·"],
     "本地模式": ["Local mode", "ローカルモード", "로컬 모드", "Modo local", "Modo local", "Mode local", "Lokaler Modus", "Modalità locale", "Локальный режим"],

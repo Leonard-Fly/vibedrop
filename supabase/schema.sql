@@ -132,12 +132,51 @@ $$;
 revoke all on function public.toggle_project_upvote(text, text) from public;
 grant execute on function public.toggle_project_upvote(text, text) to anon, authenticated;
 
+-- 5. 访问量统计：按天汇总，只存次数，不存 IP 或任何访客标识
+create table if not exists public.site_visits (
+  day date primary key,
+  visits bigint not null default 0 check (visits >= 0)
+);
+
+-- 启用 RLS 且不创建任何策略：前端只能通过下方函数读写
+alter table public.site_visits enable row level security;
+
+create or replace function public.track_visit(p_new_visit boolean default false)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_today date := (now() at time zone 'Asia/Shanghai')::date; -- 以北京时间划分日期
+begin
+  if p_new_visit then
+    insert into public.site_visits as s (day, visits)
+    values (v_today, 1)
+    on conflict (day) do update set visits = s.visits + 1;
+  end if;
+
+  return (
+    select jsonb_build_object(
+      'total', coalesce(sum(visits), 0),
+      'today', coalesce(sum(visits) filter (where day = v_today), 0)
+    )
+    from public.site_visits
+  );
+end;
+$$;
+
+revoke all on function public.track_visit(boolean) from public;
+grant execute on function public.track_visit(boolean) to anon, authenticated;
+
 -- ============================================================================
 -- 站长日常审核快捷 SQL（在 Supabase SQL Editor 中按需运行）
 -- 查看待审核投稿：
 --   select id, name, type, creator, url, stack, created_at from public.projects where status = 'pending' order by created_at desc;
 -- 审核通过某条投稿：
 --   update public.projects set status = 'approved', badge = '社区精选' where id = '替换为项目id';
+-- 查看最近 30 天访问量：
+--   select day, visits from public.site_visits order by day desc limit 30;
 -- 拒绝某条投稿：
 --   update public.projects set status = 'rejected' where id = '替换为项目id';
 -- ============================================================================
