@@ -95,6 +95,17 @@ values
     'https://tabiji-d63a5.web.app/travel/',
     '已同步上线苹果 App Store（ID: 6843665832）与 Web 指南社区，专注日本深度文化旅行攻略与同好交流。',
     '站长自研 · Web + App Store', true, 0, 'approved', true, true, '2026-12-30'
+  ),
+  (
+    'user-slowdown',
+    'SlowDown',
+    'App', 'CN', '生活与出行',
+    '对抗 AI 时代焦虑的跨文化古人智慧与情绪缓释应用：免登录「情绪处方」卡片、30 秒呼吸急救与桌面静心空间。',
+    ARRAY['Vibe Coding', 'Web', 'Supabase', 'Swift']::text[],
+    'Leonard-Fly（站长自研）', '自主上架',
+    'https://slowdown.recodot.app/',
+    '采用 Web + iOS 双端架构，摒弃打卡焦虑与鸡汤语录，提供免登录分享式情绪处方、桌面静心 Sanctuary 与严格核验典籍出处的跨文化古人智慧卡片。',
+    '站长自研 · Web 已上线', true, 0, 'approved', true, true, '2026-12-31'
   )
 on conflict (id) do update set
   name = excluded.name,

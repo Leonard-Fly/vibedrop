@@ -121,6 +121,9 @@ window.VIBEDROP_CONTENT_EN = {
   // user-tabiji
   "日本文化旅行 App 与指南社区，结合文化背景、路线灵感与旅行记录，提供 iOS 应用与网页社区。": "A Japanese cultural travel app and community guide combining cultural context, route inspiration and travel logs on iOS and the web.",
   "已同步上线苹果 App Store（ID: 6843665832）与 Web 指南社区，专注日本深度文化旅行攻略与同好交流。": "Live on both the App Store (ID: 6843665832) and the web, focused on in-depth Japanese cultural travel guides and community sharing.",
+  // user-slowdown
+  "对抗 AI 时代焦虑的跨文化古人智慧与情绪缓释应用：免登录「情绪处方」卡片、30 秒呼吸急救与桌面静心空间。": "A calm, cross-cultural ancient wisdom app built to counter AI-era anxiety, featuring zero-login emotional prescription cards, 30-second breathing SOS and a desktop ambient sanctuary.",
+  "采用 Web + iOS 双端架构，摒弃打卡焦虑与鸡汤语录，提供免登录分享式情绪处方、桌面静心 Sanctuary 与严格核验典籍出处的跨文化古人智慧卡片。": "Built for Web and iOS without streak anxiety or shallow quotes, combining shareable emotional prescriptions, a desktop Sanctuary and verified classical wisdom cards.",
   // wenware
   "时空穿越版 GeoGuessr：在沉浸式 360 度历史场景中寻找线索，同时猜出所在地点与历史年份。": "GeoGuessr with time travel: search immersive 360° historical scenes for clues, then guess both the place and the year.",
   "Cursor Vibe Jam 2026 第 3 名（$5,000）兼最受欢迎奖（Most Played），累计游玩次数突破 100 万次。": "Third place ($5,000) and Most Played at Cursor Vibe Jam 2026, with more than 1 million plays.",

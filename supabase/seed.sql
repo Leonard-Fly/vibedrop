@@ -47,6 +47,10 @@ values ('user-tabiji', 'Tabiji', 'App', 'CN', '生活与出行', '日本文化�
 on conflict (id) do nothing;
 
 insert into public.projects (id, name, type, region, category, pitch, stack, creator, source, url, story, badge, featured, upvotes, status, hygiene_live_checked, hygiene_safe_checked, added_at)
+values ('user-slowdown', 'SlowDown', 'App', 'CN', '生活与出行', '对抗 AI 时代焦虑的跨文化古人智慧与情绪缓释应用：免登录「情绪处方」卡片、30 秒呼吸急救与桌面静心空间。', ARRAY['Vibe Coding', 'Web', 'Supabase', 'Swift']::text[], 'Leonard-Fly（站长自研）', '自主上架', 'https://slowdown.recodot.app/', '采用 Web + iOS 双端架构，摒弃打卡焦虑与鸡汤语录，提供免登录分享式情绪处方、桌面静心 Sanctuary 与严格核验典籍出处的跨文化古人智慧卡片。', '站长自研 · Web 已上线', true, 0, 'approved', true, true, '2026-12-31')
+on conflict (id) do nothing;
+
+insert into public.projects (id, name, type, region, category, pitch, stack, creator, source, url, story, badge, featured, upvotes, status, hygiene_live_checked, hygiene_safe_checked, added_at)
 values ('capybara-food', 'A Game About Capybaras Delivering Food', 'Indie Game', 'Global', '游戏', '治愈系开放世界 3D 外卖游戏：扮演卡皮巴拉骑滑板车，将水果、奶茶与餐盒叠成高塔稳稳送到顾客手中。', ARRAY['Claude Code', 'Three.js', 'Tripo3D', 'Suno', 'ElevenLabs']::text[], 'Leo (@leocooout)', 'Vibe Jam', 'https://vibegamelist.com/games/a-game-about-capybaras-delivering-food', 'Cursor Vibe Jam 2026 冠军（945款参赛作品中夺得 $25,000 大奖）；单人耗时约 2 周完成，榜单记录 1.4 万次游玩、中位游玩时长 4 分钟。', 'Vibe Jam 2026 冠军', true, 0, 'approved', true, true, '2026-12-20')
 on conflict (id) do nothing;
 
