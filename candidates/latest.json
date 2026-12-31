@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-29T02:38:20.486Z",
-  "aliveCount": 32,
-  "deadCount": 3,
+  "generatedAt": "2026-12-31T04:24:20.227Z",
+  "aliveCount": 33,
+  "deadCount": 2,
   "skippedAlreadyListed": 0,
   "items": [
     {
@@ -18,13 +18,13 @@
       "type": "App",
       "category": "效率工具",
       "region": "Global",
-      "popularity": 9,
+      "popularity": 11,
       "discoveredAt": "2026-12-22",
       "health": {
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://cryzo.dev/",
-        "responseMs": 626,
+        "responseMs": 215,
         "pageTitle": ""
       }
     },
@@ -50,7 +50,7 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://github.com/syrax90/mobaide",
-        "responseMs": 521,
+        "responseMs": 457,
         "pageTitle": ""
       }
     },
@@ -75,7 +75,7 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://tools.imuxuan.com/agent-leak-scan/",
-        "responseMs": 662,
+        "responseMs": 398,
         "pageTitle": ""
       }
     },
@@ -94,38 +94,13 @@
       "type": "App",
       "category": "创意设计",
       "region": "Global",
-      "popularity": 6,
+      "popularity": 7,
       "discoveredAt": "2026-12-22",
       "health": {
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://bento.threedots.tech/",
-        "responseMs": 589,
-        "pageTitle": ""
-      }
-    },
-    {
-      "name": "Turn your Claude Code and Codex logs into a 3D planet, in the browser",
-      "url": "https://onemilliontoken.com",
-      "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51077548",
-      "creator": "apherio",
-      "pitch": "Turn your Claude Code and Codex logs into a 3D planet, in the browser",
-      "stack": [
-        "Claude Code",
-        "Claude",
-        "Codex"
-      ],
-      "type": "App",
-      "category": "效率工具",
-      "region": "Global",
-      "popularity": 6,
-      "discoveredAt": "2026-12-27",
-      "health": {
-        "alive": true,
-        "httpStatus": 200,
-        "finalUrl": "https://onemilliontoken.com/",
-        "responseMs": 854,
+        "responseMs": 140,
         "pageTitle": ""
       }
     },
@@ -148,7 +123,7 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://startscreen.gg/",
-        "responseMs": 582,
+        "responseMs": 336,
         "pageTitle": ""
       }
     },
@@ -172,7 +147,30 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://sukipark.com/compiled/",
-        "responseMs": 724,
+        "responseMs": 435,
+        "pageTitle": ""
+      }
+    },
+    {
+      "name": "Visualize the changes your agent made",
+      "url": "https://github.com/lunox-work/vibegarden",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51084251",
+      "creator": "roshan7058",
+      "pitch": "Visualize the changes your agent made",
+      "stack": [
+        "Lovable"
+      ],
+      "type": "App",
+      "category": "开发与安全",
+      "region": "Global",
+      "popularity": 4,
+      "discoveredAt": "2026-12-28",
+      "health": {
+        "alive": true,
+        "httpStatus": 200,
+        "finalUrl": "https://github.com/lunox-work/vibegarden",
+        "responseMs": 561,
         "pageTitle": ""
       }
     },
@@ -195,33 +193,7 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://github.com/sim-museum/serious-games-week",
-        "responseMs": 1017,
-        "pageTitle": ""
-      }
-    },
-    {
-      "name": "We built this TUI to avoid Claude Code lock-in (or codex agy Grok etc.)",
-      "url": "https://noricli.dev",
-      "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51095488",
-      "creator": "csressel",
-      "pitch": "We built this TUI to avoid Claude Code lock-in (or codex agy Grok etc.)",
-      "stack": [
-        "Claude Code",
-        "Claude",
-        "Codex",
-        "Gemini"
-      ],
-      "type": "App",
-      "category": "开发与安全",
-      "region": "Global",
-      "popularity": 4,
-      "discoveredAt": "2026-12-28",
-      "health": {
-        "alive": true,
-        "httpStatus": 200,
-        "finalUrl": "https://noricli.dev/",
-        "responseMs": 877,
+        "responseMs": 630,
         "pageTitle": ""
       }
     },
@@ -246,30 +218,30 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://aiunderstanding.org/agents",
-        "responseMs": 1484,
+        "responseMs": 309,
         "pageTitle": ""
       }
     },
     {
-      "name": "Visualize the changes your agent made",
-      "url": "https://github.com/lunox-work/vibegarden",
+      "name": "A malleable browser. GPUI-shell powers a new era of desktop apps",
+      "url": "https://github.com/MorganDavid/describe-browser",
       "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51084251",
-      "creator": "roshan7058",
-      "pitch": "Visualize the changes your agent made",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51104149",
+      "creator": "wheatmap",
+      "pitch": "A malleable browser. GPUI-shell powers a new era of desktop apps",
       "stack": [
-        "Lovable"
+        "Vibe Coding"
       ],
       "type": "App",
       "category": "开发与安全",
       "region": "Global",
       "popularity": 3,
-      "discoveredAt": "2026-12-28",
+      "discoveredAt": "2026-12-29",
       "health": {
         "alive": true,
         "httpStatus": 200,
-        "finalUrl": "https://github.com/lunox-work/vibegarden",
-        "responseMs": 831,
+        "finalUrl": "https://github.com/MorganDavid/describe-browser",
+        "responseMs": 513,
         "pageTitle": ""
       }
     },
@@ -292,7 +264,7 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://eise.app/",
-        "responseMs": 713,
+        "responseMs": 167,
         "pageTitle": ""
       }
     },
@@ -315,32 +287,77 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://www.lunaar.online/",
-        "responseMs": 789,
+        "responseMs": 189,
         "pageTitle": ""
       }
     },
     {
-      "name": "MemoWagon – Share local project history across Claude Code and Codex",
-      "url": "https://github.com/bruce601080102/MemoWagon",
+      "name": "Run 5x as many Claude Code sessions as you currently do",
+      "url": "https://github.com/trailhq/Trail-Code",
       "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51089691",
-      "creator": "bruce60108",
-      "pitch": "MemoWagon – Share local project history across Claude Code and Codex",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51123956",
+      "creator": "shubhra_m",
+      "pitch": "Run 5x as many Claude Code sessions as you currently do",
       "stack": [
         "Claude Code",
-        "Claude",
-        "Codex"
+        "Claude"
       ],
       "type": "App",
       "category": "效率工具",
       "region": "Global",
       "popularity": 3,
-      "discoveredAt": "2026-12-28",
+      "discoveredAt": "2026-12-30",
       "health": {
         "alive": true,
         "httpStatus": 200,
-        "finalUrl": "https://github.com/bruce601080102/MemoWagon",
-        "responseMs": 646,
+        "finalUrl": "https://github.com/trailhq/Trail-Code",
+        "responseMs": 466,
+        "pageTitle": ""
+      }
+    },
+    {
+      "name": "You vs. gzip: who knows your friends better?",
+      "url": "https://groupchatshowdown.com/gzip",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51119709",
+      "creator": "deiwin",
+      "pitch": "You vs. gzip: who knows your friends better?",
+      "stack": [
+        "Claude"
+      ],
+      "type": "Indie Game",
+      "category": "游戏",
+      "region": "Global",
+      "popularity": 3,
+      "discoveredAt": "2026-12-30",
+      "health": {
+        "alive": true,
+        "httpStatus": 200,
+        "finalUrl": "https://groupchatshowdown.com/gzip",
+        "responseMs": 204,
+        "pageTitle": ""
+      }
+    },
+    {
+      "name": "The right start for vibe coding business apps",
+      "url": "https://dayeye.dev",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51105200",
+      "creator": "2013xile",
+      "pitch": "The right start for vibe coding business apps",
+      "stack": [
+        "Vibe Coding"
+      ],
+      "type": "App",
+      "category": "效率工具",
+      "region": "Global",
+      "popularity": 2,
+      "discoveredAt": "2026-12-29",
+      "health": {
+        "alive": true,
+        "httpStatus": 200,
+        "finalUrl": "https://dayeye.dev/",
+        "responseMs": 240,
         "pageTitle": ""
       }
     },
@@ -363,31 +380,126 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://github.com/Crux-xurC/mict",
-        "responseMs": 506,
+        "responseMs": 494,
         "pageTitle": ""
       }
     },
     {
-      "name": "Water Marbling in the Browser (open source)",
-      "url": "https://marbler.corporateshill.com/welcome",
+      "name": "Code with Dory 2 (looped) on Mac 92 tps",
+      "url": "https://github.com/maralski/dory2-metal",
       "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51088408",
-      "creator": "apocope",
-      "pitch": "Water Marbling in the Browser (open source)",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51127603",
+      "creator": "maralski",
+      "pitch": "Code with Dory 2 (looped) on Mac 92 tps",
       "stack": [
         "Claude",
-        "Gemini"
+        "Codex"
+      ],
+      "type": "App",
+      "category": "效率工具",
+      "region": "Global",
+      "popularity": 2,
+      "discoveredAt": "2026-12-31",
+      "health": {
+        "alive": true,
+        "httpStatus": 200,
+        "finalUrl": "https://github.com/maralski/dory2-metal",
+        "responseMs": 481,
+        "pageTitle": ""
+      }
+    },
+    {
+      "name": "LLM Inference on a VAX",
+      "url": "https://github.com/dboreham/vaxllm",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51126372",
+      "creator": "dboreham",
+      "pitch": "LLM Inference on a VAX",
+      "stack": [
+        "Claude"
+      ],
+      "type": "App",
+      "category": "AI与学习",
+      "region": "Global",
+      "popularity": 2,
+      "discoveredAt": "2026-12-30",
+      "health": {
+        "alive": true,
+        "httpStatus": 200,
+        "finalUrl": "https://github.com/dboreham/vaxllm",
+        "responseMs": 162,
+        "pageTitle": ""
+      }
+    },
+    {
+      "name": "Firehold – A Daily Optimization Game",
+      "url": "https://windingkeygames.com",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51121611",
+      "creator": "ripah",
+      "pitch": "Firehold – A Daily Optimization Game",
+      "stack": [
+        "Claude"
       ],
       "type": "Indie Game",
       "category": "游戏",
       "region": "Global",
       "popularity": 2,
-      "discoveredAt": "2026-12-28",
+      "discoveredAt": "2026-12-30",
       "health": {
         "alive": true,
         "httpStatus": 200,
-        "finalUrl": "https://marbler.corporateshill.com/welcome",
-        "responseMs": 447,
+        "finalUrl": "https://windingkeygames.com/",
+        "responseMs": 155,
+        "pageTitle": ""
+      }
+    },
+    {
+      "name": "A small image compressor that guesses and stores only its mistakes",
+      "url": "https://github.com/eran-str/blocks-and-guessing",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51116731",
+      "creator": "eran-str",
+      "pitch": "A small image compressor that guesses and stores only its mistakes",
+      "stack": [
+        "Claude"
+      ],
+      "type": "App",
+      "category": "创意设计",
+      "region": "Global",
+      "popularity": 2,
+      "discoveredAt": "2026-12-30",
+      "health": {
+        "alive": true,
+        "httpStatus": 200,
+        "finalUrl": "https://github.com/eran-str/blocks-and-guessing",
+        "responseMs": 463,
+        "pageTitle": ""
+      }
+    },
+    {
+      "name": "CueBump – One Set of Agent Rules for Claude Code, Codex, and Cursor",
+      "url": "https://cuebump.com/get-started.html",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51110556",
+      "creator": "brunellus",
+      "pitch": "CueBump – One Set of Agent Rules for Claude Code, Codex, and Cursor",
+      "stack": [
+        "Claude Code",
+        "Claude",
+        "Cursor",
+        "Codex"
+      ],
+      "type": "App",
+      "category": "效率工具",
+      "region": "Global",
+      "popularity": 2,
+      "discoveredAt": "2026-12-29",
+      "health": {
+        "alive": true,
+        "httpStatus": 200,
+        "finalUrl": "https://cuebump.com/get-started.html",
+        "responseMs": 205,
         "pageTitle": ""
       }
     },
@@ -412,31 +524,31 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://stylus.dev/",
-        "responseMs": 147,
+        "responseMs": 202,
         "pageTitle": ""
       }
     },
     {
-      "name": "Connect your saved links, PDFs, and notes to Claude and Cursor via MCP",
-      "url": "https://sunchay.com/features/mcp",
+      "name": "Toggles, a daily data analysis game",
+      "url": "https://toggles.codewalkers.net",
       "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=50941164",
-      "creator": "panchamkhaitan",
-      "pitch": "Connect your saved links, PDFs, and notes to Claude and Cursor via MCP",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51118208",
+      "creator": "mattw2121",
+      "pitch": "Toggles, a daily data analysis game",
       "stack": [
-        "Claude",
-        "Cursor"
+        "Claude Code",
+        "Claude"
       ],
-      "type": "App",
-      "category": "开发与安全",
+      "type": "Indie Game",
+      "category": "游戏",
       "region": "Global",
-      "popularity": 2,
-      "discoveredAt": "2026-12-17",
+      "popularity": 1,
+      "discoveredAt": "2026-12-30",
       "health": {
         "alive": true,
         "httpStatus": 200,
-        "finalUrl": "https://sunchay.com/features/mcp",
-        "responseMs": 631,
+        "finalUrl": "https://toggles.codewalkers.net/",
+        "responseMs": 432,
         "pageTitle": ""
       }
     },
@@ -460,40 +572,63 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://dormouse.sh/tools/",
-        "responseMs": 808,
+        "responseMs": 329,
         "pageTitle": ""
       }
     },
     {
-      "name": "Widget Remote for Roku",
-      "url": "https://apps.apple.com/us/app/widget-remote-for-roku/id6829101991",
+      "name": "SandroDB my own toy relational database written in Rust",
+      "url": "https://sandrodb.thyago.dev",
       "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=50803236",
-      "creator": "mzagaja",
-      "pitch": "Widget Remote for Roku",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51123226",
+      "creator": "thstall",
+      "pitch": "SandroDB my own toy relational database written in Rust",
       "stack": [
-        "Vibe Coding"
+        "Claude"
+      ],
+      "type": "App",
+      "category": "AI与学习",
+      "region": "Global",
+      "popularity": 1,
+      "discoveredAt": "2026-12-30",
+      "health": {
+        "alive": true,
+        "httpStatus": 200,
+        "finalUrl": "https://sandrodb.thyago.dev/",
+        "responseMs": 856,
+        "pageTitle": ""
+      }
+    },
+    {
+      "name": "Can AI spot mistakes that a normal Human can?",
+      "url": "https://github.com/arsh-infinity/pythagorean-circle",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51121084",
+      "creator": "arsh_infinity",
+      "pitch": "Can AI spot mistakes that a normal Human can?",
+      "stack": [
+        "Claude"
       ],
       "type": "App",
       "category": "开发与安全",
       "region": "Global",
       "popularity": 1,
-      "discoveredAt": "2026-12-08",
+      "discoveredAt": "2026-12-30",
       "health": {
         "alive": true,
         "httpStatus": 200,
-        "finalUrl": "https://apps.apple.com/us/app/widget-remote-for-roku-tv/id6829101991",
-        "responseMs": 493,
+        "finalUrl": "https://github.com/arsh-infinity/pythagorean-circle",
+        "responseMs": 470,
         "pageTitle": ""
       }
     },
     {
-      "name": "Wagyard iOS Game",
-      "url": "https://testflight.apple.com/join/AcPyvJ69",
+      "name": "Time Cuckoo – Party game on the TV that you can play with your phones",
+      "url": "https://timecuckoo.com/en-us",
       "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51095080",
-      "creator": "advpetc",
-      "pitch": "Wagyard iOS Game",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51119452",
+      "creator": "vikmex",
+      "pitch": "Time Cuckoo – Party game on the TV that you can play with your phones",
       "stack": [
         "Claude"
       ],
@@ -501,141 +636,22 @@
       "category": "游戏",
       "region": "Global",
       "popularity": 1,
-      "discoveredAt": "2026-12-28",
+      "discoveredAt": "2026-12-30",
       "health": {
         "alive": true,
         "httpStatus": 200,
-        "finalUrl": "https://testflight.apple.com/join/AcPyvJ69",
-        "responseMs": 402,
-        "pageTitle": ""
+        "finalUrl": "https://timecuckoo.com/en-us",
+        "responseMs": 1039,
+        "pageTitle": "Time Cuckoo – a party game for phones and TV"
       }
     },
     {
-      "name": "Kivwick – Floating AI desktop assistant for Windows",
-      "url": "https://kivwick.in",
+      "name": "Tidewater – A self-hosted, simpler console for AWS, starting with S3",
+      "url": "https://tidewater.tools",
       "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51091520",
-      "creator": "ankitksinghhh",
-      "pitch": "Kivwick – Floating AI desktop assistant for Windows",
-      "stack": [
-        "Claude",
-        "Gemini"
-      ],
-      "type": "App",
-      "category": "创意设计",
-      "region": "Global",
-      "popularity": 1,
-      "discoveredAt": "2026-12-28",
-      "health": {
-        "alive": true,
-        "httpStatus": 200,
-        "finalUrl": "https://kivwick.in/",
-        "responseMs": 354,
-        "pageTitle": ""
-      }
-    },
-    {
-      "name": "WebHealth – audit a URL, get fixes to paste into Claude or Codex",
-      "url": "https://webhealth.co",
-      "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51090563",
-      "creator": "Charlon",
-      "pitch": "WebHealth – audit a URL, get fixes to paste into Claude or Codex",
-      "stack": [
-        "Claude",
-        "Codex"
-      ],
-      "type": "App",
-      "category": "效率工具",
-      "region": "Global",
-      "popularity": 1,
-      "discoveredAt": "2026-12-28",
-      "health": {
-        "alive": true,
-        "httpStatus": 200,
-        "finalUrl": "https://webhealth.co/",
-        "responseMs": 1064,
-        "pageTitle": ""
-      }
-    },
-    {
-      "name": "I built an MCP that finds jobs before Google and LinkedIn",
-      "url": "https://github.com/elearningplugins/briansjobsearch-mcp",
-      "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51089748",
-      "creator": "beeneeb",
-      "pitch": "I built an MCP that finds jobs before Google and LinkedIn",
-      "stack": [
-        "Claude",
-        "Codex"
-      ],
-      "type": "App",
-      "category": "开发与安全",
-      "region": "Global",
-      "popularity": 1,
-      "discoveredAt": "2026-12-28",
-      "health": {
-        "alive": true,
-        "httpStatus": 200,
-        "finalUrl": "https://github.com/elearningplugins/briansjobsearch-mcp",
-        "responseMs": 679,
-        "pageTitle": ""
-      }
-    },
-    {
-      "name": "Four Claude Code plugins for checking Node.js project setup docs",
-      "url": "https://github.com/bzucker4/cold-clone-companions",
-      "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51078813",
-      "creator": "bzucker4",
-      "pitch": "Four Claude Code plugins for checking Node.js project setup docs",
-      "stack": [
-        "Claude Code",
-        "Claude"
-      ],
-      "type": "App",
-      "category": "效率工具",
-      "region": "Global",
-      "popularity": 1,
-      "discoveredAt": "2026-12-27",
-      "health": {
-        "alive": true,
-        "httpStatus": 200,
-        "finalUrl": "https://github.com/bzucker4/cold-clone-companions",
-        "responseMs": 774,
-        "pageTitle": ""
-      }
-    },
-    {
-      "name": "I gave two AI agents a computer, a budget, and NO TASK for a week",
-      "url": "https://github.com/denniscorsi/free-time",
-      "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51077773",
-      "creator": "denniscorsi",
-      "pitch": "I gave two AI agents a computer, a budget, and NO TASK for a week",
-      "stack": [
-        "Claude"
-      ],
-      "type": "App",
-      "category": "开发与安全",
-      "region": "Global",
-      "popularity": 1,
-      "discoveredAt": "2026-12-27",
-      "health": {
-        "alive": true,
-        "httpStatus": 200,
-        "finalUrl": "https://github.com/denniscorsi/free-time",
-        "responseMs": 581,
-        "pageTitle": ""
-      }
-    },
-    {
-      "name": "Pass decisions between AI agent sessions (Claude Code and Copilot)",
-      "url": "https://github.com/owulveryck/au-courant/blob/e6d118dffe1b3611128a0acd5e6966a5fa4c08f3/docs/assets/demo-claude-copilot.en.webp",
-      "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51077499",
-      "creator": "owulveryck",
-      "pitch": "Pass decisions between AI agent sessions (Claude Code and Copilot)",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51119258",
+      "creator": "mrkbkr",
+      "pitch": "Tidewater – A self-hosted, simpler console for AWS, starting with S3",
       "stack": [
         "Claude Code",
         "Claude"
@@ -644,36 +660,61 @@
       "category": "AI与学习",
       "region": "Global",
       "popularity": 1,
-      "discoveredAt": "2026-12-27",
+      "discoveredAt": "2026-12-30",
       "health": {
         "alive": true,
         "httpStatus": 200,
-        "finalUrl": "https://github.com/owulveryck/au-courant/blob/e6d118dffe1b3611128a0acd5e6966a5fa4c08f3/docs/assets/demo-claude-copilot.en.webp",
-        "responseMs": 474,
+        "finalUrl": "https://tidewater.tools/",
+        "responseMs": 200,
         "pageTitle": ""
       }
     },
     {
-      "name": "Calvary: Canceled 1998 Golgotha 3D RTS/action hybrid completed in TTY",
-      "url": "https://theasciiverse.github.io/calvary",
+      "name": "Turn normal English into instructions for AI code-writing software",
+      "url": "https://github.com/OpenComets/velocity-skills",
       "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=51074418",
-      "creator": "sandquist",
-      "pitch": "Calvary: Canceled 1998 Golgotha 3D RTS/action hybrid completed in TTY",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51114684",
+      "creator": "opencomets",
+      "pitch": "Turn normal English into instructions for AI code-writing software",
       "stack": [
         "Claude Code",
-        "Claude"
+        "Claude",
+        "Cursor",
+        "Codex"
       ],
-      "type": "Indie Game",
-      "category": "游戏",
+      "type": "App",
+      "category": "开发与安全",
       "region": "Global",
       "popularity": 1,
-      "discoveredAt": "2026-12-27",
+      "discoveredAt": "2026-12-30",
       "health": {
         "alive": true,
         "httpStatus": 200,
-        "finalUrl": "https://theasciiverse.github.io/calvary/",
-        "responseMs": 570,
+        "finalUrl": "https://github.com/OpenComets/velocity-skills",
+        "responseMs": 454,
+        "pageTitle": ""
+      }
+    },
+    {
+      "name": "CursorMesh – Visible multi-agent AI cursors for real Chrome and Edge",
+      "url": "https://cursormesh.app",
+      "source": "Show HN",
+      "sourceUrl": "https://news.ycombinator.com/item?id=51111655",
+      "creator": "jornkbz",
+      "pitch": "CursorMesh – Visible multi-agent AI cursors for real Chrome and Edge",
+      "stack": [
+        "Vibe Coding"
+      ],
+      "type": "App",
+      "category": "效率工具",
+      "region": "Global",
+      "popularity": 1,
+      "discoveredAt": "2026-12-29",
+      "health": {
+        "alive": true,
+        "httpStatus": 200,
+        "finalUrl": "https://cursormesh.app/",
+        "responseMs": 135,
         "pageTitle": ""
       }
     },
@@ -699,7 +740,7 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://moonshi.ink/",
-        "responseMs": 400,
+        "responseMs": 203,
         "pageTitle": ""
       }
     },
@@ -725,7 +766,7 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://olivares.ai/",
-        "responseMs": 462,
+        "responseMs": 373,
         "pageTitle": ""
       }
     },
@@ -749,30 +790,7 @@
         "alive": true,
         "httpStatus": 200,
         "finalUrl": "https://harkstar.com/",
-        "responseMs": 1076,
-        "pageTitle": ""
-      }
-    },
-    {
-      "name": "PeilTrail – Mac app to hold Cmd for a fading pixel cursor trail",
-      "url": "https://github.com/Gidrono/PeilTrail",
-      "source": "Show HN",
-      "sourceUrl": "https://news.ycombinator.com/item?id=50938835",
-      "creator": "gidrono",
-      "pitch": "PeilTrail – Mac app to hold Cmd for a fading pixel cursor trail",
-      "stack": [
-        "Cursor"
-      ],
-      "type": "App",
-      "category": "创意设计",
-      "region": "Global",
-      "popularity": 1,
-      "discoveredAt": "2026-12-17",
-      "health": {
-        "alive": true,
-        "httpStatus": 200,
-        "finalUrl": "https://github.com/Gidrono/PeilTrail",
-        "responseMs": 699,
+        "responseMs": 591,
         "pageTitle": ""
       }
     }
